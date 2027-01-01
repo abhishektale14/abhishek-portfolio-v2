@@ -15,8 +15,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
     check:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>',
-    arrow:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    chevron:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -77,22 +77,39 @@
     localStorage.setItem("abhishek_portfolio_theme", next);
   });
 
-  /* Header scroll, scroll progress bar & mobile drawer */
+  /* Header Scroll, Top Progress Bar & Growing Stem */
   const header = document.getElementById("siteHeader");
   const scrollProgress = document.getElementById("scrollProgress");
+  const growthStemFill = document.getElementById("growthStemFill");
+  const stemSections = Array.from(document.querySelectorAll(".stem-node-section"));
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileDrawer = document.getElementById("mobileDrawer");
 
-  function updateHeaderState() {
-    header?.classList.toggle("is-scrolled", window.scrollY > 12);
+  function updateScrollEffects() {
+    const y = window.scrollY;
+    header?.classList.toggle("is-scrolled", y > 12);
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+
     if (scrollProgress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       scrollProgress.style.transform = `scaleX(${ratio})`;
     }
+    if (growthStemFill) {
+      growthStemFill.style.height = `${(ratio * 100).toFixed(2)}%`;
+    }
+
+    const triggerLine = y + window.innerHeight * 0.78;
+    stemSections.forEach((sec) => {
+      if (triggerLine >= sec.offsetTop) {
+        sec.classList.add("is-sprouted");
+      }
+    });
   }
-  window.addEventListener("scroll", updateHeaderState, { passive: true });
-  updateHeaderState();
+
+  window.addEventListener("scroll", updateScrollEffects, { passive: true });
+  window.addEventListener("resize", updateScrollEffects, { passive: true });
+  updateScrollEffects();
 
   mobileMenuBtn?.addEventListener("click", () => {
     const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
@@ -113,21 +130,23 @@
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
 
-  const navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = `#${entry.target.id}`;
-        navLinks.forEach((a) => {
-          a.classList.toggle("is-active", a.getAttribute("href") === id);
+  if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navLinks.forEach((a) => {
+            a.classList.toggle("is-active", a.getAttribute("href") === id);
+          });
         });
-      });
-    },
-    { rootMargin: "-40% 0px -50% 0px" }
-  );
-  sections.forEach((sec) => navObserver.observe(sec));
+      },
+      { rootMargin: "-38% 0px -52% 0px" }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
 
-  /* Populate Hero & About Copy */
+  /* Populate Hero & About */
   const heroSubtitle = document.getElementById("heroSubtitle");
   if (heroSubtitle) heroSubtitle.textContent = data.profile.subheadline;
 
@@ -138,24 +157,6 @@
   if (howIWorkList && Array.isArray(data.profile.howIWork)) {
     howIWorkList.innerHTML = data.profile.howIWork
       .map((step) => `<li><span>${escapeHtml(step)}</span></li>`)
-      .join("");
-  }
-
-  /* Render Field Highlights */
-  const fieldHighlightsGrid = document.getElementById("fieldHighlightsGrid");
-  if (fieldHighlightsGrid && Array.isArray(data.fieldHighlights)) {
-    fieldHighlightsGrid.innerHTML = data.fieldHighlights
-      .map(
-        (item) => `
-      <article class="field-card">
-        <div class="field-card-top">
-          <span>${escapeHtml(item.period)}</span>
-          <span class="field-tag">${escapeHtml(item.tag)}</span>
-        </div>
-        <h4>${escapeHtml(item.title)}</h4>
-        <p>${escapeHtml(item.summary)}</p>
-      </article>`
-      )
       .join("");
   }
 
@@ -174,121 +175,81 @@
       .join("");
   }
 
-  /* Render Services */
-  const servicesGrid = document.getElementById("servicesGrid");
-  if (servicesGrid) {
-    servicesGrid.innerHTML = data.services
-      .map(
-        (s) => `
-      <article class="service-card reveal">
-        <div class="service-top">
-          <div class="service-icon" aria-hidden="true">${ICONS[s.icon] || ICONS.sprout}</div>
-          <span class="service-eyebrow">${escapeHtml(s.eyebrow)}</span>
-        </div>
-        <h3>${escapeHtml(s.title)}</h3>
-        <p>${escapeHtml(s.summary)}</p>
-        <ul class="service-list">
-          ${s.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
-        </ul>
-      </article>`
-      )
-      .join("");
-  }
+  /* Interactive 4-Stage Pipeline (Meta lead > Qualify > Demo > Sales handover) */
+  const pipelineFlow = document.getElementById("pipelineFlow");
+  const pipelineTrackFill = document.getElementById("pipelineTrackFill");
+  const pipelineDetail = document.getElementById("pipelineDetail");
+  let activeStageId = data.pipelineStages[0]?.id;
 
-  /* Interactive CRM & BD Workflow Explorer */
-  const stageTabs = document.getElementById("stageTabs");
-  const stageContent = document.getElementById("stageContent");
-  let activeStageId = data.workflowStages[0]?.id;
+  function renderPipelineDetail(stage) {
+    if (!pipelineDetail || !stage) return;
+    if (pipelineTrackFill) {
+      pipelineTrackFill.style.width = `${stage.progress}%`;
+    }
 
-  function renderStageContent(stage) {
-    if (!stageContent || !stage) return;
-    stageContent.innerHTML = `
+    pipelineDetail.innerHTML = `
       <div>
-        <div class="stage-detail-top">
+        <div class="pipeline-detail-head">
           <h3>${escapeHtml(stage.title)}</h3>
-          <span class="stage-sla">${escapeHtml(stage.sla)}</span>
+          <span class="pipeline-sla-badge">${escapeHtml(stage.sla)}</span>
         </div>
-        <p class="stage-desc">${escapeHtml(stage.description)}</p>
+        <p class="stage-desc">${escapeHtml(stage.summary)}</p>
+        <span class="pipeline-detail-list-label">What I do at this stage</span>
         <ul class="stage-highlights">
-          ${stage.highlights
-            .map(
-              (h) => `<li>${ICONS.check}<span>${escapeHtml(h)}</span></li>`
-            )
-            .join("")}
+          ${stage.whatIDo.map((item) => `<li>${ICONS.check}<span>${escapeHtml(item)}</span></li>`).join("")}
         </ul>
       </div>
 
-      <div class="crm-mock" aria-label="${escapeHtml(stage.crmPanel.viewName)}">
-        <div class="crm-mock-bar">
-          <span class="crm-mock-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>${escapeHtml(stage.crmPanel.viewName)}</span>
-          <span class="crm-mock-status">${escapeHtml(stage.crmPanel.status)}</span>
+      <aside class="pipeline-metric-box" aria-label="Stage metric">
+        <small>Stage ${escapeHtml(stage.step)} Benchmark</small>
+        <strong class="pipeline-metric-value">${escapeHtml(stage.metric)}</strong>
+        <span style="color: var(--deep-muted); font-size: 0.88rem;">${escapeHtml(stage.metricLabel)}</span>
+        <div class="pipeline-tools">
+          ${stage.tools.map((tool) => `<span class="pipeline-tool-chip">${escapeHtml(tool)}</span>`).join("")}
         </div>
-        <div class="crm-mock-body">
-          <div class="crm-hero-metric">
-            <strong>${escapeHtml(stage.metric)}</strong>
-            <span>${escapeHtml(stage.metricLabel)}</span>
-          </div>
-          <div class="crm-progress-track" aria-hidden="true">
-            <div class="crm-progress-fill" style="width: 0%" data-target-width="${stage.progress}%"></div>
-          </div>
-          <div class="crm-fields">
-            ${stage.crmPanel.fields
-              .map(
-                (f) => `
-              <div class="crm-field">
-                <small>${escapeHtml(f.k)}</small>
-                <strong>${escapeHtml(f.v)}</strong>
-              </div>`
-              )
-              .join("")}
-          </div>
-        </div>
-      </div>
+      </aside>
     `;
-
-    requestAnimationFrame(() => {
-      const fill = stageContent.querySelector(".crm-progress-fill");
-      if (fill) fill.style.width = fill.dataset.targetWidth || "60%";
-    });
   }
 
-  function renderStageTabs() {
-    if (!stageTabs) return;
-    stageTabs.innerHTML = data.workflowStages
+  function renderPipelineFlow() {
+    if (!pipelineFlow || !Array.isArray(data.pipelineStages)) return;
+    pipelineFlow.innerHTML = data.pipelineStages
       .map(
-        (s) => `
+        (stage) => `
       <button
-        class="stage-tab ${s.id === activeStageId ? "is-active" : ""}"
+        class="pipeline-step ${stage.id === activeStageId ? "is-active" : ""}"
         type="button"
         role="tab"
-        aria-selected="${s.id === activeStageId}"
-        data-stage-id="${escapeHtml(s.id)}"
+        aria-selected="${stage.id === activeStageId}"
+        data-stage-id="${escapeHtml(stage.id)}"
       >
-        <span class="tab-num">STAGE ${escapeHtml(s.step)}</span>
-        <span class="tab-label">${escapeHtml(s.shortLabel)}</span>
+        <span class="pipeline-step-num">
+          <span>STEP ${escapeHtml(stage.step)}</span>
+          <span class="pipeline-step-dot" aria-hidden="true"></span>
+        </span>
+        <strong>${escapeHtml(stage.shortLabel)}</strong>
+        <small>${escapeHtml(stage.sla)}</small>
       </button>`
       )
       .join("");
 
-    stageTabs.querySelectorAll(".stage-tab").forEach((btn) => {
+    pipelineFlow.querySelectorAll(".pipeline-step").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeStageId = btn.dataset.stageId;
-        stageTabs.querySelectorAll(".stage-tab").forEach((b) => {
-          const isActive = b.dataset.stageId === activeStageId;
-          b.classList.toggle("is-active", isActive);
-          b.setAttribute("aria-selected", String(isActive));
+        pipelineFlow.querySelectorAll(".pipeline-step").forEach((b) => {
+          const active = b.dataset.stageId === activeStageId;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
         });
-        const stage = data.workflowStages.find((s) => s.id === activeStageId);
-        renderStageContent(stage);
+        renderPipelineDetail(data.pipelineStages.find((s) => s.id === activeStageId));
       });
     });
 
-    renderStageContent(data.workflowStages.find((s) => s.id === activeStageId));
+    renderPipelineDetail(data.pipelineStages.find((s) => s.id === activeStageId));
   }
-  renderStageTabs();
+  renderPipelineFlow();
 
-  /* Render Projects + Side Projects */
+  /* Render Projects (clicks open Problem / My role / Actions / Result modal) */
   const allProjects = [...data.projects, ...(data.sideProjects || [])];
   const projectsGrid = document.getElementById("projectsGrid");
   const filterButtons = document.querySelectorAll("#projectFilters .filter-chip");
@@ -331,18 +292,6 @@
         ? allProjects
         : allProjects.filter((p) => p.category === activeFilter);
 
-    if (filtered.length === 0) {
-      projectsGrid.innerHTML = `
-        <div class="projects-empty">
-          <h3>Side projects are coming up next.</h3>
-          <p>
-            This filter is already wired up in <code>data.js</code>. Share your side projects next and they'll slot straight into this showcase with case-study modals.
-          </p>
-        </div>
-      `;
-      return;
-    }
-
     projectsGrid.innerHTML = filtered
       .map(
         (p) => `
@@ -359,7 +308,7 @@
             ${p.tools.slice(0, 3).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
           </div>
           <div class="project-footer-link">
-            <span>View case study</span>
+            <span>Problem · Role · Actions · Result</span>
             <span aria-hidden="true">→</span>
           </div>
         </div>
@@ -383,52 +332,7 @@
   });
   renderProjects();
 
-  /* Render Side Project Slots */
-  const sideSlotsGrid = document.getElementById("sideSlotsGrid");
-  if (sideSlotsGrid) {
-    if (data.sideProjects && data.sideProjects.length > 0) {
-      sideSlotsGrid.innerHTML = data.sideProjects
-        .map(
-          (sp, idx) => `
-        <div class="side-slot-card">
-          <span class="side-slot-num">Side Project 0${idx + 1}</span>
-          <strong>${escapeHtml(sp.title)}</strong>
-          <p>${escapeHtml(sp.summary)}</p>
-        </div>`
-        )
-        .join("");
-    } else {
-      const placeholderSlots = [
-        {
-          num: "Slot 01 · Ready",
-          title: "Next: CRM / Dashboard Build",
-          desc: "Drop in screenshots, problem solved, tools used, and measurable result."
-        },
-        {
-          num: "Slot 02 · Ready",
-          title: "Next: Automation / Client Project",
-          desc: "Highlight independent workflows, scripts, or advisory engagements."
-        },
-        {
-          num: "Slot 03 · Ready",
-          title: "Next: Agritech / Product Experiment",
-          desc: "Showcase domain tools, live demos, or case studies to attract new clients."
-        }
-      ];
-      sideSlotsGrid.innerHTML = placeholderSlots
-        .map(
-          (slot) => `
-        <div class="side-slot-card">
-          <span class="side-slot-num">${escapeHtml(slot.num)}</span>
-          <strong>${escapeHtml(slot.title)}</strong>
-          <p>${escapeHtml(slot.desc)}</p>
-        </div>`
-        )
-        .join("");
-    }
-  }
-
-  /* Case Study Modal */
+  /* Case Study Modal — Problem / My role / Actions / Result */
   const modalBackdrop = document.getElementById("projectModal");
   const modalPanel = modalBackdrop?.querySelector(".modal-panel");
   const modalBody = document.getElementById("modalBody");
@@ -463,25 +367,38 @@
                <h3 id="modalTitle">${escapeHtml(project.title)}</h3>`
             : ""
         }
-        <p style="color: var(--ink-secondary); font-size: 0.98rem;">${escapeHtml(project.summary)}</p>
-        <div class="modal-outcome">
-          <strong>Key Outcome</strong>
-          <span>${escapeHtml(project.outcome)}</span>
+
+        <div class="star-grid">
+          <div class="star-box star-box-problem">
+            <span class="star-label">Problem</span>
+            <p>${escapeHtml(project.problem)}</p>
+          </div>
+          <div class="star-box star-box-role">
+            <span class="star-label">My Role</span>
+            <p>${escapeHtml(project.role)}</p>
+          </div>
+          <div class="star-box star-box-actions">
+            <span class="star-label">Actions Taken</span>
+            <ul class="modal-list">
+              ${project.actions.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="star-box star-box-result">
+            <span class="star-label">Result</span>
+            <p><strong>${escapeHtml(project.result)}</strong></p>
+          </div>
         </div>
-        <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); color: var(--ink-muted);">Scope &amp; Deliverables</h4>
-        <ul class="modal-list">
-          ${project.scope.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-        </ul>
+
         <div class="project-tags">
           ${project.tools.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
         </div>
-        <div class="modal-actions">
-          <a class="btn btn-primary" href="#contact" id="modalInquireBtn">Discuss a Similar Project →</a>
+        <div class="modal-actions" style="margin-top: 1.25rem;">
+          <a class="btn btn-primary" href="#contact" id="modalContactBtn">Ask About This Project →</a>
           <button class="btn btn-secondary" type="button" id="modalDoneBtn">Close</button>
         </div>
         ${
           project.isIllustrativeVisual
-            ? `<p class="modal-note">Note: Visual shown is a representative reference image — swap in your site photography inside <code>assets/</code> anytime.</p>`
+            ? `<p class="modal-note">Note: Visual shown is a representative reference image — real site photos can be swapped inside <code>assets/</code> anytime.</p>`
             : ""
         }
       </div>
@@ -492,9 +409,7 @@
     modalPanel?.focus();
 
     document.getElementById("modalDoneBtn")?.addEventListener("click", closeProjectModal);
-    document.getElementById("modalInquireBtn")?.addEventListener("click", () => {
-      closeProjectModal();
-    });
+    document.getElementById("modalContactBtn")?.addEventListener("click", closeProjectModal);
   }
 
   function closeProjectModal() {
@@ -514,71 +429,82 @@
     }
   });
 
-  /* Render Experience Timeline */
+  /* Experience Accordion Timeline along the stem */
   const experienceTimeline = document.getElementById("experienceTimeline");
   if (experienceTimeline) {
     experienceTimeline.innerHTML = data.experience
-      .map((exp) => {
-        if (exp.pillars) {
-          const defaultPillar = exp.pillars[0];
-          return `
-            <article class="exp-card reveal" data-exp-id="${escapeHtml(exp.id)}">
-              <div class="exp-card-head">
-                <div class="exp-role-wrap">
-                  <h3>${escapeHtml(exp.role)}</h3>
-                  <div class="exp-company">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</div>
-                </div>
-                <div class="exp-meta">
-                  <span class="exp-badge">${escapeHtml(exp.badge)}</span>
-                  <span class="exp-period">${escapeHtml(exp.period)}</span>
-                </div>
-              </div>
-              <p class="exp-intro">${escapeHtml(exp.intro)}</p>
-              <div class="pillar-tabs" role="tablist" aria-label="${escapeHtml(exp.role)} responsibility areas">
-                ${exp.pillars
-                  .map(
-                    (p, idx) => `
-                  <button
-                    class="pillar-tab ${idx === 0 ? "is-active" : ""}"
-                    type="button"
-                    role="tab"
-                    aria-selected="${idx === 0}"
-                    data-pillar-id="${escapeHtml(p.id)}"
-                  >${escapeHtml(p.label)}</button>`
-                  )
-                  .join("")}
-              </div>
-              <ul class="exp-bullets" data-pillar-list>
-                ${defaultPillar.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-              </ul>
-            </article>`;
-        }
+      .map((exp, idx) => {
+        const isOpen = Boolean(exp.defaultOpen);
+        const bodyId = `exp-body-${exp.id || idx}`;
+
+        const innerContent = exp.pillars
+          ? `
+            <p class="exp-intro">${escapeHtml(exp.intro)}</p>
+            <div class="pillar-tabs" role="tablist" aria-label="${escapeHtml(exp.role)} responsibility areas">
+              ${exp.pillars
+                .map(
+                  (p, pIdx) => `
+                <button
+                  class="pillar-tab ${pIdx === 0 ? "is-active" : ""}"
+                  type="button"
+                  role="tab"
+                  aria-selected="${pIdx === 0}"
+                  data-pillar-id="${escapeHtml(p.id)}"
+                >${escapeHtml(p.label)}</button>`
+                )
+                .join("")}
+            </div>
+            <ul class="exp-bullets" data-pillar-list>
+              ${exp.pillars[0].bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>`
+          : `
+            <p class="exp-intro">${escapeHtml(exp.intro)}</p>
+            <ul class="exp-bullets">
+              ${exp.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>`;
 
         return `
-          <article class="exp-card reveal">
-            <div class="exp-card-head">
+          <article class="exp-accordion reveal ${isOpen ? "is-open" : ""}" data-exp-id="${escapeHtml(exp.id)}">
+            <button
+              class="exp-accordion-trigger"
+              type="button"
+              aria-expanded="${isOpen}"
+              aria-controls="${escapeHtml(bodyId)}"
+            >
               <div class="exp-role-wrap">
                 <h3>${escapeHtml(exp.role)}</h3>
                 <div class="exp-company">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</div>
               </div>
-              <div class="exp-meta">
-                <span class="exp-badge">${escapeHtml(exp.badge)}</span>
-                <span class="exp-period">${escapeHtml(exp.period)}</span>
+              <div class="exp-trigger-right">
+                <div class="exp-meta">
+                  <span class="exp-badge">${escapeHtml(exp.badge)}</span>
+                  <span class="exp-period">${escapeHtml(exp.period)}</span>
+                </div>
+                <span class="exp-chevron" aria-hidden="true">${ICONS.chevron}</span>
               </div>
+            </button>
+            <div class="exp-accordion-body" id="${escapeHtml(bodyId)}" ${isOpen ? "" : "hidden"}>
+              ${innerContent}
             </div>
-            <p class="exp-intro">${escapeHtml(exp.intro)}</p>
-            <ul class="exp-bullets">
-              ${exp.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-            </ul>
           </article>`;
       })
       .join("");
 
-    experienceTimeline.querySelectorAll("[data-exp-id]").forEach((card) => {
+    experienceTimeline.querySelectorAll(".exp-accordion").forEach((card) => {
+      const trigger = card.querySelector(".exp-accordion-trigger");
+      const body = card.querySelector(".exp-accordion-body");
+      trigger?.addEventListener("click", () => {
+        const nextOpen = !card.classList.contains("is-open");
+        card.classList.toggle("is-open", nextOpen);
+        trigger.setAttribute("aria-expanded", String(nextOpen));
+        if (body) body.hidden = !nextOpen;
+      });
+
       const exp = data.experience.find((e) => e.id === card.dataset.expId);
       const list = card.querySelector("[data-pillar-list]");
       card.querySelectorAll(".pillar-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
+        tab.addEventListener("click", (e) => {
+          e.stopPropagation();
           const pillar = exp?.pillars?.find((p) => p.id === tab.dataset.pillarId);
           if (!pillar || !list) return;
           card.querySelectorAll(".pillar-tab").forEach((t) => {
@@ -586,12 +512,49 @@
             t.classList.toggle("is-active", active);
             t.setAttribute("aria-selected", String(active));
           });
-          list.innerHTML = pillar.bullets
-            .map((b) => `<li>${escapeHtml(b)}</li>`)
-            .join("");
+          list.innerHTML = pillar.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("");
         });
       });
     });
+  }
+
+  /* Render Field Highlights */
+  const fieldHighlightsGrid = document.getElementById("fieldHighlightsGrid");
+  if (fieldHighlightsGrid && Array.isArray(data.fieldHighlights)) {
+    fieldHighlightsGrid.innerHTML = data.fieldHighlights
+      .map(
+        (item) => `
+      <article class="field-card">
+        <div class="field-card-top">
+          <span>${escapeHtml(item.period)}</span>
+          <span class="field-tag">${escapeHtml(item.tag)}</span>
+        </div>
+        <h4>${escapeHtml(item.title)}</h4>
+        <p>${escapeHtml(item.summary)}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  /* Render Capabilities (reframed from consulting services) */
+  const capabilitiesGrid = document.getElementById("capabilitiesGrid");
+  if (capabilitiesGrid && Array.isArray(data.capabilities)) {
+    capabilitiesGrid.innerHTML = data.capabilities
+      .map(
+        (s) => `
+      <article class="service-card reveal">
+        <div class="service-top">
+          <div class="service-icon" aria-hidden="true">${ICONS[s.icon] || ICONS.sprout}</div>
+          <span class="service-eyebrow">${escapeHtml(s.eyebrow)}</span>
+        </div>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p>${escapeHtml(s.summary)}</p>
+        <ul class="service-list">
+          ${s.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+        </ul>
+      </article>`
+      )
+      .join("");
   }
 
   /* Render Education & Competencies */
@@ -635,7 +598,7 @@
   });
 
   /* Contact Form */
-  let selectedTopic = "Zoho CRM & Dashboards";
+  let selectedTopic = "BD / Sales Role";
   document.querySelectorAll("#servicePills .pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       selectedTopic = pill.dataset.topic;
@@ -656,13 +619,13 @@
     const message = document.getElementById("clientMessage")?.value.trim() || "";
 
     if (!name || !email || !message) {
-      return { error: "Please add your name, email, and a short note about your project." };
+      return { error: "Please add your name, email, and a short message." };
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return { error: "Please enter a valid email address." };
     }
 
-    const subject = `Project Inquiry: ${selectedTopic} — ${name}`;
+    const subject = `Regarding ${selectedTopic} — ${name}`;
     const body = [
       `Hi Abhishek,`,
       ``,
@@ -671,8 +634,8 @@
       `—`,
       `Name: ${name}`,
       `Email: ${email}`,
-      company ? `Company / Project: ${company}` : null,
-      `Focus Area: ${selectedTopic}`
+      company ? `Company / Role: ${company}` : null,
+      `Topic: ${selectedTopic}`
     ]
       .filter((line) => line !== null)
       .join("\n");
@@ -706,7 +669,7 @@
       return;
     }
     if (formError) formError.hidden = true;
-    copyText(`To: ${data.profile.email}\nSubject: ${res.subject}\n\n${res.body}`, "Project brief");
+    copyText(`To: ${data.profile.email}\nSubject: ${res.subject}\n\n${res.body}`, "Message");
   });
 
   /* Current year */
