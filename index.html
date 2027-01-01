@@ -198,6 +198,27 @@
               decoding="async"
             />
           </div>
+
+          <!-- Interactive Pulsing Hotspots (Hyperfarms-inspired) -->
+          <div class="hero-hotspots" id="heroHotspots" aria-label="Quick career highlights">
+            <button class="hotspot-pin hotspot-1" type="button" data-hotspot="crm" aria-expanded="false" aria-label="Zoho CRM highlight">
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-core" aria-hidden="true">+</span>
+            </button>
+            <button class="hotspot-pin hotspot-2" type="button" data-hotspot="team" aria-expanded="false" aria-label="BD Team highlight">
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-core" aria-hidden="true">+</span>
+            </button>
+            <button class="hotspot-pin hotspot-3" type="button" data-hotspot="botany" aria-expanded="false" aria-label="Education highlight">
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-core" aria-hidden="true">+</span>
+            </button>
+            <div class="hotspot-tooltip" id="hotspotTooltip" role="status" aria-live="polite" hidden>
+              <strong id="hotspotTitle"></strong>
+              <span id="hotspotDesc"></span>
+            </div>
+          </div>
+
           <span class="visual-caption">
             From lead to harvest · Abhishek Tale
           </span>
@@ -225,6 +246,11 @@
         </div>
       </div>
     </section>
+
+    <!-- Infinite Skills & Domain Marquee Ticker -->
+    <div class="marquee-band" aria-label="Core tools and domains">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
 
     <!-- 01 — About & Current Role -->
     <section class="section about-section stem-node-section" id="about" data-stem-label="01 · Seed">
@@ -369,6 +395,79 @@
             </svg>
             Workflow and benchmarks reflect documented daily operations at Growloc Pvt. Ltd.
           </p>
+        </div>
+
+        <!-- macOS-Style Live CRM Dashboard Window Mockup -->
+        <div class="crm-window reveal reveal-up" aria-label="Zoho CRM operating dashboard snapshot">
+          <div class="crm-window-bar">
+            <div class="crm-win-dots" aria-hidden="true">
+              <span class="win-red"></span>
+              <span class="win-yellow"></span>
+              <span class="win-green"></span>
+            </div>
+            <span class="crm-window-title">zoho-crm.growloc · Operating Dashboard</span>
+            <span class="crm-window-live"><i aria-hidden="true"></i> Daily Ops</span>
+          </div>
+          <div class="crm-window-body">
+            <div class="crm-win-kpis">
+              <div class="crm-win-kpi kpi-mint">
+                <small>Monthly Inbound</small>
+                <strong>1,000+</strong>
+                <span>Meta-sourced leads</span>
+              </div>
+              <div class="crm-win-kpi kpi-sky">
+                <small>Handover Rate</small>
+                <strong>~70%</strong>
+                <span>Qualified same day</span>
+              </div>
+              <div class="crm-win-kpi kpi-cream">
+                <small>First Response</small>
+                <strong>3–4 hrs</strong>
+                <span>SLA enforced daily</span>
+              </div>
+              <div class="crm-win-kpi kpi-pink">
+                <small>Books Reconciliation</small>
+                <strong>≤2%</strong>
+                <span>Delivered by the 5th</span>
+              </div>
+            </div>
+
+            <div class="crm-win-chart">
+              <div class="crm-win-chart-head">
+                <strong>Lead-to-Harvest Conversion Rhythm</strong>
+                <span>Monthly benchmark flow</span>
+              </div>
+              <div class="crm-win-bars" aria-hidden="true">
+                <div class="crm-win-bar-col">
+                  <div class="crm-win-bar b-mint" style="height: 100%"></div>
+                  <span>Meta</span>
+                </div>
+                <div class="crm-win-bar-col">
+                  <div class="crm-win-bar b-aqua" style="height: 84%"></div>
+                  <span>Qualify</span>
+                </div>
+                <div class="crm-win-bar-col">
+                  <div class="crm-win-bar b-sky" style="height: 62%"></div>
+                  <span>Demo</span>
+                </div>
+                <div class="crm-win-bar-col">
+                  <div class="crm-win-bar b-cream" style="height: 70%"></div>
+                  <span>Handover</span>
+                </div>
+                <div class="crm-win-bar-col">
+                  <div class="crm-win-bar b-pink" style="height: 96%"></div>
+                  <span>Books</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="crm-win-status-row">
+              <span class="win-pill wp-mint">Zoho CRM · Active</span>
+              <span class="win-pill wp-sky">Zoho Books · Reconciled</span>
+              <span class="win-pill wp-cream">Zoho Inventory · Daily</span>
+              <span class="win-pill wp-pink">Margin Floors · ≥20% / ≥30%</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
