@@ -695,3 +695,523 @@
     revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 })();
+
+/* ==========================================================================
+   Dynamic Layer: Staggered PPT Reveals, Hero Parallax, KPI Count-Up,
+   Visual Story Slider & Full-Screen Career Pitch Deck
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function esc(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  /* 1. Staggered PPT-style entrance animations on grids */
+  const staggerGroups = [
+    { selector: "#metricsGrid .metric-item", cls: "reveal-up", step: 80 },
+    { selector: "#projectsGrid .project-card", cls: "reveal-scale", step: 110 },
+    { selector: "#capabilitiesGrid .service-card", cls: "reveal-up", step: 95 },
+    { selector: "#fieldHighlightsGrid .field-card", cls: "reveal-left", step: 100 }
+  ];
+
+  staggerGroups.forEach(({ selector, cls, step }) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      el.classList.add("reveal", cls);
+      el.style.setProperty("--reveal-delay", `${idx * step}ms`);
+    });
+  });
+
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const dynamicObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            dynamicObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -12px 0px" }
+    );
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => dynamicObs.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* 2. Animated KPI Count-Up when Impact Band enters view */
+  function animateValue(el, raw) {
+    const match = /^([~≤≥]?)(\d[\d,]*)(.*)$/.exec(raw.trim());
+    if (!match || prefersReduced) return;
+    const prefix = match[1];
+    const target = Number(match[2].replaceAll(",", ""));
+    const suffix = match[3];
+    if (!Number.isFinite(target) || target === 0) return;
+
+    const duration = 950;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = Math.round(target * eased);
+      el.textContent = `${prefix}${current.toLocaleString("en-US")}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const impactBand = document.getElementById("impact");
+  if (impactBand && "IntersectionObserver" in window && !prefersReduced) {
+    let counted = false;
+    const kpiObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !counted) {
+            counted = true;
+            impactBand.querySelectorAll(".metric-value").forEach((el) => {
+              animateValue(el, el.textContent || "");
+            });
+            kpiObs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    kpiObs.observe(impactBand);
+  }
+
+  /* 3. Subtle 60fps scroll-linked parallax on Hero portrait & snapshot card */
+  const heroFrame = document.querySelector(".hero-frame");
+  const heroCard = document.querySelector(".hero-floating-card");
+  let ticking = false;
+
+  function applyParallax() {
+    if (prefersReduced || window.innerWidth <= 900) {
+      if (heroFrame) heroFrame.style.transform = "";
+      if (heroCard) heroCard.style.transform = "";
+      ticking = false;
+      return;
+    }
+    const y = Math.min(window.scrollY, 700);
+    if (heroFrame) heroFrame.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
+    if (heroCard) heroCard.style.transform = `translate3d(0, ${(y * -0.045).toFixed(1)}px, 0)`;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(applyParallax);
+      }
+    },
+    { passive: true }
+  );
+
+  /* 4. Interactive Visual Story Slider (5 slides) */
+  const storySlides = [
+    {
+      pill: "From Lead to Harvest",
+      tone: "mint",
+      title: "Agritech BD grounded in plant science.",
+      text: "Leading a 6-member BD team at Growloc Pvt. Ltd., pairing daily Zoho CRM discipline with an M.Sc. in Botany, B.Sc. in Agriculture, and Hydroponic CEA certification.",
+      stat: "Pune, Maharashtra · Open to BD, RevOps & CRM roles",
+      image: "assets/hero-cea.jpg",
+      alt: "Modern hydroponic glasshouse urban farm"
+    },
+    {
+      pill: "Urban Farming Project",
+      tone: "aqua",
+      title: "Dual Net-House Setup — Aruna Kapoor",
+      text: "Executed two 10×10 net houses running NFT and Dutch bucket systems in parallel with automated irrigation, multi-crop scheduling, and full vendor coordination.",
+      stat: "Delivered end-to-end in 3 months",
+      image: "assets/project-nft-dutch.jpg",
+      alt: "NFT hydroponic channels and Dutch bucket net house"
+    },
+    {
+      pill: "CEA Installation",
+      tone: "cream",
+      title: "Coco Slab & Dutch Bucket — Ravi Nigam",
+      text: "Built two net houses combining multi-planter coco slabs and grow-light-assisted Dutch buckets with automated irrigation and year-round agronomy support.",
+      stat: "3 months · Year-round agronomy support",
+      image: "assets/project-coco-slab.jpg",
+      alt: "Coco slab hydroponic net house with LED grow lights"
+    },
+    {
+      pill: "Zoho CRM & RevOps",
+      tone: "sky",
+      title: "Operating System for 1,000+ Monthly Leads",
+      text: "Designed the BD funnel from scratch inside Zoho CRM — tracking response SLAs, weekly farmer demos, same-day handovers, and monthly Zoho Books reconciliation.",
+      stat: "~70% qualified handover · ≤2% Books variance",
+      graphic: true
+    },
+    {
+      pill: "Career & Field Track",
+      tone: "pink",
+      title: "From Field Exhibitions to BDM Leadership",
+      text: "Direct sales at Kisan Exhibition (Dec 2025), RAWE multi-site leadership, B2B/HoReCa trading ownership, and promotion to Business Development Manager.",
+      stat: "M.Sc. Botany (CGPA 8.27) · B.Sc. Agri (CGPA 7.47)",
+      image: "assets/profile-photo.jpg",
+      alt: "Portrait of Abhishek Tale",
+      portrait: true
+    }
+  ];
+
+  const track = document.getElementById("storySliderTrack");
+  const dotsWrap = document.getElementById("storyDots");
+  const counterEl = document.getElementById("storyCounter");
+  const progressBar = document.getElementById("storyProgressBar");
+  const pauseBtn = document.getElementById("sliderPauseBtn");
+  const prevBtn = document.getElementById("sliderPrevBtn");
+  const nextBtn = document.getElementById("sliderNextBtn");
+  const sliderRoot = document.getElementById("storySlider");
+
+  let slideIdx = 0;
+  let paused = prefersReduced;
+  let autoTimer = null;
+  const SLIDE_MS = 5200;
+
+  function renderStorySlider() {
+    if (!track || !dotsWrap) return;
+
+    track.innerHTML = storySlides
+      .map((s, i) => {
+        const mediaHtml = s.graphic
+          ? `<div class="story-slide-graphic">
+               <div>
+                 <span class="eyebrow eyebrow-light" style="margin-bottom:0.35rem;">Live Operating Benchmarks</span>
+                 <h4 style="font-size:1.35rem; margin:0;">Growloc BD &amp; Zoho CRM</h4>
+               </div>
+               <div class="story-kpi-grid">
+                 <div class="story-kpi-card"><strong>1,000+</strong><span>Monthly Meta leads</span></div>
+                 <div class="story-kpi-card"><strong>~70%</strong><span>Handover to sales</span></div>
+                 <div class="story-kpi-card"><strong>3–4 hrs</strong><span>First-response SLA</span></div>
+                 <div class="story-kpi-card"><strong>≤2%</strong><span>Zoho Books variance</span></div>
+               </div>
+             </div>`
+          : `<div class="story-slide-media ${s.portrait ? "is-portrait" : ""}">
+               <img src="${esc(s.image)}" alt="${esc(s.alt)}" loading="lazy" decoding="async" />
+             </div>`;
+
+        return `
+          <article class="story-slide ${i === slideIdx ? "is-active" : ""}" data-slide-index="${i}">
+            ${mediaHtml}
+            <div class="story-slide-copy">
+              <span class="story-pill" data-tone="${esc(s.tone)}">${esc(s.pill)}</span>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.text)}</p>
+              <div class="story-slide-stat">${esc(s.stat)}</div>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    dotsWrap.innerHTML = storySlides
+      .map(
+        (_, i) => `
+      <button
+        class="story-dot ${i === slideIdx ? "is-active" : ""}"
+        type="button"
+        role="tab"
+        aria-selected="${i === slideIdx}"
+        aria-label="Go to slide ${i + 1}"
+        data-dot="${i}"
+      ></button>`
+      )
+      .join("");
+
+    dotsWrap.querySelectorAll(".story-dot").forEach((dot) => {
+      dot.addEventListener("click", () => goToSlide(Number(dot.dataset.dot)));
+    });
+    updateSliderChrome();
+  }
+
+  function restartProgress() {
+    if (!progressBar) return;
+    progressBar.style.transition = "none";
+    progressBar.style.width = "0%";
+    if (!paused) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          progressBar.style.transition = `width ${SLIDE_MS}ms linear`;
+          progressBar.style.width = "100%";
+        });
+      });
+    }
+  }
+
+  function updateSliderChrome() {
+    if (counterEl) {
+      counterEl.textContent = `${String(slideIdx + 1).padStart(2, "0")} / ${String(storySlides.length).padStart(2, "0")}`;
+    }
+    track?.querySelectorAll(".story-slide").forEach((el, i) => {
+      el.classList.toggle("is-active", i === slideIdx);
+      el.classList.toggle("is-prev", i < slideIdx);
+    });
+    dotsWrap?.querySelectorAll(".story-dot").forEach((dot, i) => {
+      const active = i === slideIdx;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+    restartProgress();
+  }
+
+  function goToSlide(next) {
+    slideIdx = (next + storySlides.length) % storySlides.length;
+    updateSliderChrome();
+    resetAutoTimer();
+  }
+
+  function resetAutoTimer() {
+    clearInterval(autoTimer);
+    if (!paused) {
+      autoTimer = setInterval(() => {
+        slideIdx = (slideIdx + 1) % storySlides.length;
+        updateSliderChrome();
+      }, SLIDE_MS);
+    }
+  }
+
+  function setPaused(val) {
+    paused = val;
+    if (pauseBtn) {
+      pauseBtn.querySelector(".icon-pause")?.toggleAttribute("hidden", paused);
+      pauseBtn.querySelector(".icon-play")?.toggleAttribute("hidden", !paused);
+      pauseBtn.setAttribute("aria-label", paused ? "Play auto-slide" : "Pause auto-slide");
+    }
+    resetAutoTimer();
+    restartProgress();
+  }
+
+  prevBtn?.addEventListener("click", () => goToSlide(slideIdx - 1));
+  nextBtn?.addEventListener("click", () => goToSlide(slideIdx + 1));
+  pauseBtn?.addEventListener("click", () => setPaused(!paused));
+
+  sliderRoot?.addEventListener("mouseenter", () => {
+    clearInterval(autoTimer);
+    if (progressBar) progressBar.style.transition = "none";
+  });
+  sliderRoot?.addEventListener("mouseleave", () => {
+    if (!paused) {
+      resetAutoTimer();
+      restartProgress();
+    }
+  });
+
+  renderStorySlider();
+  resetAutoTimer();
+
+  /* 5. Full-Screen PPT Career Pitch Deck */
+  const deckOverlay = document.getElementById("deckOverlay");
+  const deckStage = document.getElementById("deckStage");
+  const deckCounter = document.getElementById("deckCounter");
+  const deckDots = document.getElementById("deckDots");
+  const deckProgress = document.getElementById("deckProgressFill");
+  const openDeckBtn = document.getElementById("openDeckBtn");
+  const mobileDeckBtn = document.getElementById("mobileDeckBtn");
+  const closeDeckBtn = document.getElementById("closeDeckBtn");
+  const deckPrevBtn = document.getElementById("deckPrevBtn");
+  const deckNextBtn = document.getElementById("deckNextBtn");
+
+  const deckSlides = [
+    () => `
+      <div class="deck-slide-card deck-grid-2">
+        <div>
+          <span class="eyebrow eyebrow-light">Slide 01 · Career Overview</span>
+          <h2>Abhishek Tale</h2>
+          <p class="deck-lead">Business Development Manager specializing in <strong style="color:var(--pastel-mint);">Agritech BD</strong>, <strong style="color:var(--pastel-sky);">Zoho CRM &amp; Books</strong>, and <strong style="color:var(--pastel-pink);">Urban Farming Delivery</strong> — based in Pune, India.</p>
+          <div class="hero-role-chips" style="margin-top:1.5rem;">
+            <span class="role-chip chip-mint">6-Member BD Team</span>
+            <span class="role-chip chip-sky">1,000+ Monthly Leads</span>
+            <span class="role-chip chip-pink">M.Sc. Botany · 8.27</span>
+          </div>
+        </div>
+        <div class="deck-portrait">
+          <img src="assets/profile-photo.jpg" alt="Abhishek Tale" />
+        </div>
+      </div>`,
+    () => `
+      <div class="deck-slide-card">
+        <span class="eyebrow eyebrow-light">Slide 02 · Measured Impact</span>
+        <h2>Numbers built on real pipelines.</h2>
+        <div class="deck-grid-3">
+          ${data.metrics
+            .map(
+              (m, i) => `
+            <div class="deck-mini-card">
+              <strong style="font-size:1.95rem; color:${["#baf2bb","#baf2d8","#bad7f2","#f2bac9","#f2e2ba","#bad7f2"][i]};">${esc(m.value)}</strong>
+              <strong style="font-size:0.95rem;">${esc(m.label)}</strong>
+              <span>${esc(m.detail)}</span>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>`,
+    () => `
+      <div class="deck-slide-card">
+        <span class="eyebrow eyebrow-light">Slide 03 · Pipeline Ownership</span>
+        <h2>Meta lead → Qualify → Demo → Sales handover.</h2>
+        <div class="deck-grid-3" style="grid-template-columns: repeat(2, 1fr);">
+          ${data.pipelineStages
+            .map(
+              (s) => `
+            <div class="deck-mini-card">
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--pastel-mint);">STEP ${esc(s.step)} · ${esc(s.sla)}</span>
+              <strong style="margin-top:0.35rem;">${esc(s.title)}</strong>
+              <span>${esc(s.metric)} — ${esc(s.summary)}</span>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>`,
+    () => `
+      <div class="deck-slide-card">
+        <span class="eyebrow eyebrow-light">Slide 04 · Projects Delivered</span>
+        <h2>Urban farming &amp; CRM systems in production.</h2>
+        <div class="deck-grid-3">
+          ${data.projects
+            .map(
+              (p) => `
+            <div class="deck-mini-card">
+              <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--pastel-aqua);">${esc(p.categoryLabel)}</span>
+              <strong style="margin-top:0.35rem;">${esc(p.title)}</strong>
+              <span><b style="color:#f3f6f4;">Result:</b> ${esc(p.result)}</span>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>`,
+    () => `
+      <div class="deck-slide-card">
+        <span class="eyebrow eyebrow-light">Slide 05 · Track &amp; Credentials</span>
+        <h2>Commercial discipline + botany training.</h2>
+        <div class="deck-grid-3">
+          <div class="deck-mini-card">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--pastel-mint);">Aug 2026 – Present</span>
+            <strong style="margin-top:0.35rem;">BD Manager · Growloc</strong>
+            <span>6-member BD team, Zoho CRM dashboards, pricing guardrails &amp; monthly MIS.</span>
+          </div>
+          <div class="deck-mini-card">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--pastel-sky);">Sept 2025 – Aug 2026</span>
+            <strong style="margin-top:0.35rem;">Sales Executive · Growloc</strong>
+            <span>Owned B2B/HoReCa trading vertical + led 2 turnkey urban farming projects.</span>
+          </div>
+          <div class="deck-mini-card">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--pastel-pink);">Education &amp; Cert</span>
+            <strong style="margin-top:0.35rem;">M.Sc. Botany · 8.27 CGPA</strong>
+            <span>B.Sc. Agriculture (7.47 CGPA) · Hydroponic Farming CEA Certification (2026).</span>
+          </div>
+        </div>
+      </div>`,
+    () => `
+      <div class="deck-slide-card" style="text-align:center;">
+        <span class="eyebrow eyebrow-light">Slide 06 · Let's Connect</span>
+        <h2>Open to Agritech BD, Revenue Ops &amp; CRM roles.</h2>
+        <p class="deck-lead" style="margin:0 auto 1.75rem;">Based in Pune, Maharashtra. Happy to walk through my CRM dashboards, sales playbooks, or field projects on a quick call.</p>
+        <div class="deck-grid-3">
+          <div class="deck-mini-card">
+            <strong style="color:var(--pastel-mint);">Email</strong>
+            <span>abhishektale45@gmail.com</span>
+          </div>
+          <div class="deck-mini-card">
+            <strong style="color:var(--pastel-sky);">Phone / WhatsApp</strong>
+            <span>+91 86684 46482</span>
+          </div>
+          <div class="deck-mini-card">
+            <strong style="color:var(--pastel-pink);">LinkedIn</strong>
+            <span>linkedin.com/in/abhishektale1</span>
+          </div>
+        </div>
+        <div style="margin-top:1.75rem;">
+          <a class="btn deck-next-btn btn-lg" href="#contact" id="deckContactJump">Go to Contact Form →</a>
+        </div>
+      </div>`
+  ];
+
+  let deckIdx = 0;
+
+  function renderDeckSlide() {
+    if (!deckStage || !deckDots) return;
+    deckStage.innerHTML = deckSlides[deckIdx]();
+    if (deckCounter) {
+      deckCounter.textContent = `${String(deckIdx + 1).padStart(2, "0")} / ${String(deckSlides.length).padStart(2, "0")}`;
+    }
+    if (deckProgress) {
+      deckProgress.style.width = `${((deckIdx + 1) / deckSlides.length) * 100}%`;
+    }
+    if (deckPrevBtn) deckPrevBtn.disabled = deckIdx === 0;
+    if (deckNextBtn) {
+      deckNextBtn.textContent = deckIdx === deckSlides.length - 1 ? "Restart Deck ↻" : "Next Slide →";
+    }
+    deckDots.innerHTML = deckSlides
+      .map(
+        (_, i) =>
+          `<button class="deck-dot ${i === deckIdx ? "is-active" : ""}" type="button" aria-label="Slide ${i + 1}" data-deck-dot="${i}"></button>`
+      )
+      .join("");
+    deckDots.querySelectorAll(".deck-dot").forEach((d) => {
+      d.addEventListener("click", () => {
+        deckIdx = Number(d.dataset.deckDot);
+        renderDeckSlide();
+      });
+    });
+    document.getElementById("deckContactJump")?.addEventListener("click", closeDeck);
+  }
+
+  function openDeck() {
+    if (!deckOverlay) return;
+    deckIdx = 0;
+    renderDeckSlide();
+    deckOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    const drawer = document.getElementById("mobileDrawer");
+    if (drawer) drawer.hidden = true;
+    document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "false");
+  }
+
+  function closeDeck() {
+    if (!deckOverlay) return;
+    deckOverlay.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  openDeckBtn?.addEventListener("click", openDeck);
+  mobileDeckBtn?.addEventListener("click", openDeck);
+  closeDeckBtn?.addEventListener("click", closeDeck);
+  deckPrevBtn?.addEventListener("click", () => {
+    if (deckIdx > 0) {
+      deckIdx -= 1;
+      renderDeckSlide();
+    }
+  });
+  deckNextBtn?.addEventListener("click", () => {
+    deckIdx = deckIdx < deckSlides.length - 1 ? deckIdx + 1 : 0;
+    renderDeckSlide();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!deckOverlay || deckOverlay.hidden) return;
+    if (e.key === "Escape") closeDeck();
+    if (e.key === "ArrowRight" && deckIdx < deckSlides.length - 1) {
+      deckIdx += 1;
+      renderDeckSlide();
+    }
+    if (e.key === "ArrowLeft" && deckIdx > 0) {
+      deckIdx -= 1;
+      renderDeckSlide();
+    }
+  });
+})();
