@@ -1215,3 +1215,125 @@
     }
   });
 })();
+
+/* ==========================================================================
+   Hyperfarm-Inspired Interactive Layer:
+   1. Hero pulsing hotspots  2. Infinite marquee  3. Word-by-word scroll reveal
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. Hero Pulsing Hotspots */
+  const hotspotData = {
+    crm: {
+      title: "Zoho CRM & Books Daily",
+      desc: "Customized lead pipeline, live caller dashboards & ≤2% monthly Books reconciliation."
+    },
+    team: {
+      title: "6-Member BD Team Lead",
+      desc: "Handling ~1,000 Meta leads/month with 3–4 hr first-response SLA & ~70% handover."
+    },
+    botany: {
+      title: "M.Sc. Botany · CGPA 8.27",
+      desc: "B.Sc. Agriculture (7.47 CGPA) + Hydroponic Farming CEA Certification (2026)."
+    }
+  };
+
+  const hotspotsWrap = document.getElementById("heroHotspots");
+  const tooltip = document.getElementById("hotspotTooltip");
+  const tipTitle = document.getElementById("hotspotTitle");
+  const tipDesc = document.getElementById("hotspotDesc");
+  let activePin = null;
+
+  function closeHotspot() {
+    if (tooltip) tooltip.hidden = true;
+    hotspotsWrap?.querySelectorAll(".hotspot-pin").forEach((p) => {
+      p.setAttribute("aria-expanded", "false");
+    });
+    activePin = null;
+  }
+
+  hotspotsWrap?.querySelectorAll(".hotspot-pin").forEach((pin) => {
+    pin.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const key = pin.dataset.hotspot;
+      if (activePin === key) {
+        closeHotspot();
+        return;
+      }
+      const info = hotspotData[key];
+      if (!info || !tooltip || !tipTitle || !tipDesc) return;
+      tipTitle.textContent = info.title;
+      tipDesc.textContent = info.desc;
+      tooltip.hidden = false;
+      hotspotsWrap.querySelectorAll(".hotspot-pin").forEach((p) => {
+        p.setAttribute("aria-expanded", String(p === pin));
+      });
+      activePin = key;
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (activePin && hotspotsWrap && !hotspotsWrap.contains(e.target)) {
+      closeHotspot();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activePin) closeHotspot();
+  });
+
+  /* 2. Infinite Marquee Ticker */
+  const marqueeTrack = document.getElementById("marqueeTrack");
+  if (marqueeTrack) {
+    const items = [
+      "Zoho CRM",
+      "Zoho Books",
+      "Zoho Inventory",
+      "1,000+ Meta Leads / mo",
+      "NFT Hydroponics",
+      "Dutch Bucket",
+      "Coco Slab Systems",
+      "B2B & HoReCa Sales",
+      "CEA Certified",
+      "MIS Reporting (≤2%)",
+      "Pune, Maharashtra"
+    ];
+    const html = items
+      .map((item) => `<span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>${item}</span>`)
+      .join("");
+    marqueeTrack.innerHTML = html + html;
+  }
+
+  /* 3. Scroll-Progress Word-by-Word Reveal on About Summary */
+  const aboutSummary = document.getElementById("aboutSummary");
+  if (aboutSummary && !prefersReduced) {
+    const text = aboutSummary.textContent.trim();
+    const words = text.split(/\s+/);
+    aboutSummary.innerHTML = words
+      .map((w) => `<span class="scroll-word">${w}</span>`)
+      .join(" ");
+
+    const wordEls = Array.from(aboutSummary.querySelectorAll(".scroll-word"));
+
+    function lightWordsOnScroll() {
+      const rect = aboutSummary.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.9;
+      const end = vh * 0.25;
+      const raw = (start - rect.top) / (start - end);
+      const progress = Math.max(0, Math.min(1, raw));
+      const litCount = Math.round(progress * wordEls.length);
+
+      wordEls.forEach((el, idx) => {
+        el.classList.toggle("is-lit", idx < litCount);
+      });
+    }
+
+    window.addEventListener("scroll", lightWordsOnScroll, { passive: true });
+    lightWordsOnScroll();
+  }
+})();
