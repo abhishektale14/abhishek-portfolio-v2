@@ -154,16 +154,58 @@
       </a>
     </section>
 
-    <!-- Full-Viewport Featured Project Bands (Cover Media = Focus) -->
-    <section class="featured-projects" id="featured-projects" aria-label="Featured projects">
-      <div id="featuredBands"></div>
+    <!-- Scroll-Driven Horizontal Sliding Project Showcase (Pinned) -->
+    <section class="hscroll-section" id="featured-projects" aria-label="Featured projects horizontal scroll gallery">
+      <div class="hscroll-sticky">
+        <div class="hscroll-topbar">
+          <span class="ed-label">Selected Work · Scroll to Slide →</span>
+          <span class="hscroll-counter" id="hscrollCounter">01 / 04</span>
+        </div>
 
-      <!-- Secondary 2-Column Editorial Grid -->
-      <div class="container secondary-grid-wrap">
-        <div class="ed-section-head ed-reveal">
+        <div class="hscroll-viewport">
+          <div class="hscroll-track" id="hscrollTrack"></div>
+        </div>
+
+        <div class="hscroll-bottombar">
+          <div class="hscroll-progress-track" aria-hidden="true">
+            <div class="hscroll-progress-fill" id="hscrollProgressFill"></div>
+          </div>
+          <span class="ed-label">Click any slide for Problem · Role · Actions · Result</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bidirectional Scroll-Linked Sliding Typography Strip -->
+    <section class="kinetic-scroll-strip" aria-hidden="true">
+      <div class="kinetic-row kinetic-row-left" id="kineticRowLeft">
+        <span>AGRITECH BD</span><span class="k-dot">—</span>
+        <span>ZOHO CRM</span><span class="k-dot">—</span>
+        <span>URBAN FARMING</span><span class="k-dot">—</span>
+        <span>1,000+ LEADS / MO</span><span class="k-dot">—</span>
+        <span>AGRITECH BD</span><span class="k-dot">—</span>
+        <span>ZOHO CRM</span><span class="k-dot">—</span>
+        <span>URBAN FARMING</span><span class="k-dot">—</span>
+        <span>1,000+ LEADS / MO</span>
+      </div>
+      <div class="kinetic-row kinetic-row-right" id="kineticRowRight">
+        <span>NFT &amp; DUTCH BUCKET</span><span class="k-dot">—</span>
+        <span>COCO SLAB SYSTEMS</span><span class="k-dot">—</span>
+        <span>ZOHO BOOKS &amp; INVENTORY</span><span class="k-dot">—</span>
+        <span>PUNE, INDIA</span><span class="k-dot">—</span>
+        <span>NFT &amp; DUTCH BUCKET</span><span class="k-dot">—</span>
+        <span>COCO SLAB SYSTEMS</span><span class="k-dot">—</span>
+        <span>ZOHO BOOKS &amp; INVENTORY</span><span class="k-dot">—</span>
+        <span>PUNE, INDIA</span>
+      </div>
+    </section>
+
+    <!-- Secondary 2-Column Editorial Grid -->
+    <section class="ed-section ed-slide-sheet" id="field-work">
+      <div class="container">
+        <div class="ed-section-head ed-reveal slide-from-left">
           <span class="ed-label ed-stagger" style="--stagger:0ms">Field Work &amp; Programs</span>
-          <h2 class="ed-section-title ed-stagger" style="--stagger:90ms">Additional highlights</h2>
-          <p class="ed-section-desc ed-stagger" style="--stagger:180ms">
+          <h2 class="ed-section-title ed-stagger" style="--stagger:80ms">Additional highlights</h2>
+          <p class="ed-section-desc ed-stagger" style="--stagger:150ms">
             Exhibitions, rural agricultural programs, and industrial studies supporting my field experience.
           </p>
         </div>
@@ -172,15 +214,15 @@
     </section>
 
     <!-- 01 — About & Current Role -->
-    <section class="ed-section ed-section-alt" id="about">
+    <section class="ed-section ed-section-alt ed-slide-sheet" id="about">
       <div class="container">
-        <div class="ed-section-head ed-reveal">
+        <div class="ed-section-head ed-reveal slide-from-left">
           <span class="ed-label ed-stagger" style="--stagger:0ms">01 — About</span>
           <h2 class="ed-section-title ed-stagger" style="--stagger:90ms">Commercial sales leadership grounded in plant science.</h2>
         </div>
 
         <div class="ed-about-grid">
-          <div class="ed-reveal">
+          <div class="ed-reveal slide-from-left">
             <p class="ed-label">Current Role · Aug 2026 – Present</p>
             <h3 class="ed-role-line">Business Development Manager, Growloc Pvt. Ltd.</h3>
             <p class="ed-about-copy" id="aboutSummary"></p>
@@ -193,7 +235,7 @@
             </div>
           </div>
 
-          <aside class="ed-reveal">
+          <aside class="ed-reveal slide-from-right">
             <figure class="ed-media-card">
               <div class="ed-media-wrap">
                 <img
@@ -219,7 +261,7 @@
     </section>
 
     <!-- 02 — Interactive Pipeline -->
-    <section class="ed-section" id="pipeline">
+    <section class="ed-section ed-slide-sheet" id="pipeline">
       <div class="container">
         <div class="ed-section-head ed-reveal">
           <span class="ed-label ed-stagger" style="--stagger:0ms">02 — Pipeline</span>
@@ -278,7 +320,7 @@
     </section>
 
     <!-- 03 — Experience -->
-    <section class="ed-section ed-section-alt" id="experience">
+    <section class="ed-section ed-section-alt ed-slide-sheet" id="experience">
       <div class="container">
         <div class="ed-section-head ed-reveal">
           <span class="ed-label ed-stagger" style="--stagger:0ms">03 — Experience</span>
@@ -293,7 +335,7 @@
     </section>
 
     <!-- 04 — What I Bring to a Team -->
-    <section class="ed-section" id="capabilities">
+    <section class="ed-section ed-slide-sheet" id="capabilities">
       <div class="container">
         <div class="ed-section-head ed-reveal">
           <span class="ed-label ed-stagger" style="--stagger:0ms">04 — Capabilities</span>
