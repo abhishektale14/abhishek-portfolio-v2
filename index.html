@@ -50,6 +50,19 @@
 
       <div class="header-actions">
         <button
+          class="btn btn-secondary btn-sm deck-launch-btn"
+          id="openDeckBtn"
+          type="button"
+          title="View portfolio as a 6-slide presentation"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          <span>Deck View</span>
+        </button>
+
+        <button
           class="icon-btn"
           id="themeToggle"
           type="button"
@@ -94,6 +107,7 @@
         <a href="#experience">Experience</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#contact">Contact</a>
+        <button class="btn btn-secondary btn-block" id="mobileDeckBtn" type="button" style="margin-top:0.75rem;">Open Deck View (PPT)</button>
         <a class="btn btn-primary btn-block" href="#contact">Contact Me</a>
       </nav>
     </div>
@@ -278,11 +292,54 @@
     <!-- Impact Metrics Band -->
     <section class="metrics-band" id="impact" aria-label="Measured business outcomes">
       <div class="container">
-        <div class="metrics-header reveal">
+        <div class="metrics-header reveal reveal-up">
           <span class="eyebrow eyebrow-light">Measured Impact</span>
           <p>Operating metrics from running real B2B, HoReCa, and urban farming pipelines at Growloc Pvt. Ltd.</p>
         </div>
         <div class="metrics-grid" id="metricsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visual Story Slider (PPT-style carousel) -->
+    <section class="section slider-section" id="showcase" aria-label="Visual career highlights slider">
+      <div class="container">
+        <div class="slider-top-row reveal reveal-up">
+          <div>
+            <span class="eyebrow">Visual Walkthrough</span>
+            <h2 class="section-title">A quick slide tour of my work.</h2>
+          </div>
+          <div class="slider-controls">
+            <button class="icon-btn" id="sliderPauseBtn" type="button" aria-label="Pause auto-slide" title="Pause / Play">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M9 5v14M15 5v14"/>
+              </svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="sliderPrevBtn" type="button" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="sliderNextBtn" type="button" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="story-slider reveal reveal-scale" id="storySlider" role="region" aria-roledescription="carousel" aria-label="Career highlight slides">
+          <div class="story-slider-track" id="storySliderTrack"></div>
+          <div class="story-slider-footer">
+            <div class="story-dots" id="storyDots" role="tablist" aria-label="Slide selector"></div>
+            <span class="story-counter" id="storyCounter">01 / 05</span>
+          </div>
+          <div class="story-progress" aria-hidden="true">
+            <div class="story-progress-bar" id="storyProgressBar"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -518,6 +575,38 @@
         </svg>
       </button>
       <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen PPT Pitch Deck Overlay -->
+  <div class="deck-backdrop" id="deckOverlay" role="dialog" aria-modal="true" aria-label="Career Pitch Deck" hidden>
+    <div class="deck-shell">
+      <div class="deck-topbar">
+        <div class="deck-brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">AT</span>
+          <span>Abhishek Tale · Career Deck</span>
+        </div>
+        <div class="deck-meta">
+          <span class="deck-counter" id="deckCounter">01 / 06</span>
+          <button class="icon-btn deck-close-btn" id="closeDeckBtn" type="button" aria-label="Exit Deck View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="deck-progress-track" aria-hidden="true">
+        <div class="deck-progress-fill" id="deckProgressFill"></div>
+      </div>
+
+      <div class="deck-stage" id="deckStage"></div>
+
+      <div class="deck-bottombar">
+        <button class="btn btn-ghost-light btn-sm" id="deckPrevBtn" type="button">← Previous</button>
+        <div class="deck-dots" id="deckDots" aria-label="Deck slides"></div>
+        <button class="btn btn-primary btn-sm deck-next-btn" id="deckNextBtn" type="button">Next Slide →</button>
+      </div>
     </div>
   </div>
 
