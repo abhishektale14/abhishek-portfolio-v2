@@ -3654,3 +3654,386 @@ p {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Hyperfarm-Inspired Enhancements: Hotspots, Marquee, Word Reveal & CRM Window
+   ========================================================================== */
+
+/* 1. Interactive Pulsing Hotspots on Hero Visual */
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.hotspot-pin {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #111a16;
+  background: var(--pastel-mint);
+  color: #111a16;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  pointer-events: auto;
+  box-shadow: 0 6px 18px rgba(17, 26, 22, 0.22);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.hotspot-pin:hover,
+.hotspot-pin[aria-expanded="true"] {
+  transform: scale(1.12);
+  background: var(--pastel-cream);
+}
+
+.hotspot-1 { top: 22%; left: 10%; background: var(--pastel-sky); }
+.hotspot-2 { top: 18%; right: 8%; background: var(--pastel-mint); }
+.hotspot-3 { top: 52%; right: 6%; background: var(--pastel-pink); }
+
+.hotspot-core {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hotspot-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(186, 242, 187, 0.8);
+  animation: hotspotPulse 2.2s infinite;
+  pointer-events: none;
+}
+
+.hotspot-1 .hotspot-ring { border-color: rgba(186, 215, 242, 0.9); }
+.hotspot-3 .hotspot-ring { border-color: rgba(242, 186, 201, 0.9); }
+
+@keyframes hotspotPulse {
+  0% { transform: scale(0.85); opacity: 0.95; }
+  75% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.hotspot-tooltip {
+  position: absolute;
+  top: 62%;
+  right: 12px;
+  width: min(230px, 82%);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #111a16;
+  border: 1px solid #d7e0db;
+  box-shadow: 0 18px 40px rgba(17, 26, 22, 0.18);
+  pointer-events: auto;
+  animation: tooltipPop 0.22s var(--ease);
+}
+
+@keyframes tooltipPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hotspot-tooltip strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.hotspot-tooltip span {
+  display: block;
+  font-size: 0.78rem;
+  color: #42544d;
+  line-height: 1.45;
+}
+
+/* 2. Infinite Marquee Ticker */
+.marquee-band {
+  background: var(--deep-bg);
+  color: var(--deep-ink);
+  border-top: 1px solid var(--deep-border);
+  border-bottom: 1px solid var(--deep-border);
+  overflow: hidden;
+  padding: 0.95rem 0;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d9e5df;
+}
+
+.marquee-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pastel-mint);
+}
+
+.marquee-item:nth-child(4n+2) .marquee-dot { background: var(--pastel-sky); }
+.marquee-item:nth-child(4n+3) .marquee-dot { background: var(--pastel-pink); }
+.marquee-item:nth-child(4n+4) .marquee-dot { background: var(--pastel-cream); }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 3. Scroll-Progress Word-by-Word Text Reveal */
+.scroll-word {
+  opacity: 0.22;
+  transition: opacity 0.22s linear;
+}
+
+.scroll-word.is-lit {
+  opacity: 1;
+}
+
+/* 4. macOS-Style CRM Dashboard Window */
+.crm-window {
+  margin-top: 2rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.crm-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--deep-bg);
+  color: var(--deep-ink);
+  border-bottom: 1px solid var(--deep-border);
+}
+
+.crm-win-dots {
+  display: inline-flex;
+  gap: 0.42rem;
+}
+
+.crm-win-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.win-red { background: #f2bac9; }
+.win-yellow { background: #f2e2ba; }
+.win-green { background: #baf2bb; }
+
+.crm-window-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--deep-muted);
+}
+
+.crm-window-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--pastel-mint);
+}
+
+.crm-window-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pastel-mint);
+}
+
+.crm-window-body {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pastel-aqua) 18%, var(--surface)) 0%, var(--surface) 100%);
+}
+
+.crm-win-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.crm-win-kpi {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(17, 26, 22, 0.08);
+  color: #111a16;
+}
+
+.kpi-mint { background: color-mix(in srgb, var(--pastel-mint) 55%, #ffffff); }
+.kpi-sky { background: color-mix(in srgb, var(--pastel-sky) 55%, #ffffff); }
+.kpi-cream { background: color-mix(in srgb, var(--pastel-cream) 65%, #ffffff); }
+.kpi-pink { background: color-mix(in srgb, var(--pastel-pink) 55%, #ffffff); }
+
+.crm-win-kpi small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #384a43;
+}
+
+.crm-win-kpi strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0.25rem 0 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.crm-win-kpi span {
+  font-size: 0.76rem;
+  color: #465a52;
+}
+
+.crm-win-chart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+}
+
+.crm-win-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+
+.crm-win-chart-head span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.crm-win-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.85rem;
+  height: 118px;
+  align-items: end;
+}
+
+.crm-win-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  height: 100%;
+}
+
+.crm-win-bar {
+  width: 100%;
+  max-width: 72px;
+  border-radius: 10px 10px 4px 4px;
+  border: 1px solid rgba(17, 26, 22, 0.08);
+  transition: height 0.6s var(--ease), transform 0.25s var(--ease);
+}
+
+.crm-win-bar:hover {
+  transform: scaleY(1.04);
+  transform-origin: bottom;
+}
+
+.b-mint { background: var(--pastel-mint); }
+.b-aqua { background: var(--pastel-aqua); }
+.b-sky { background: var(--pastel-sky); }
+.b-cream { background: var(--pastel-cream); }
+.b-pink { background: var(--pastel-pink); }
+
+.crm-win-bar-col span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.crm-win-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.win-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  color: #111a16;
+  border: 1px solid rgba(17, 26, 22, 0.08);
+}
+
+.wp-mint { background: var(--pastel-mint); }
+.wp-sky { background: var(--pastel-sky); }
+.wp-cream { background: var(--pastel-cream); }
+.wp-pink { background: var(--pastel-pink); }
+
+@media (max-width: 900px) {
+  .crm-win-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .crm-win-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-window-title {
+    display: none;
+  }
+
+  .hotspot-tooltip {
+    top: auto;
+    bottom: 120px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hotspot-ring {
+    animation: none;
+  }
+
+  .scroll-word {
+    opacity: 1;
+  }
+}
