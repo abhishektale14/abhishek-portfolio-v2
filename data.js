@@ -1,17 +1,19 @@
 /**
- * Portfolio data for Abhishek Tale.
- * Edit this file to update bio, metrics, roles, or add side projects cleanly.
+ * Portfolio data for Abhishek Tale — Job Profile.
+ * Concept: "From lead to harvest."
  */
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Abhishek Tale",
     shortName: "AT",
-    role: "Business Development Manager",
-    tagline: "Scaling agritech revenue, Zoho CRM systems, and urban farms — from lead to harvest.",
+    role: "Business Development Manager · Agritech & Zoho CRM",
+    headlineStart: "From lead",
+    headlineEnd: "to harvest.",
+    tagline: "Agritech Business Development, Zoho CRM, and Urban Farming Delivery.",
     subheadline:
-      "I help agritech companies, B2B traders, and controlled-environment agriculture operators turn raw inbound leads into structured sales engines, protect commercial margins, and deliver turnkey hydroponic projects.",
+      "I lead a 6-member BD team handling 1,000+ monthly Meta leads, run our Zoho CRM & Books pipeline, and deliver turnkey hydroponic projects in Pune.",
     location: "Pune, Maharashtra, India",
-    availability: "Available for consulting & client projects",
+    availability: "Open to Agritech BD, Revenue Ops & CRM roles · Pune / Remote",
     phone: "+91 86684 46482",
     phoneHref: "tel:+918668446482",
     email: "abhishektale45@gmail.com",
@@ -20,15 +22,15 @@ window.PORTFOLIO_DATA = {
     heroImage: "assets/hero-cea.jpg",
     heroImageAlt:
       "Modern controlled-environment hydroponic glasshouse urban farm with lush rows of greens in warm morning light",
-    summary:
-      "Business Development Manager at Growloc Pvt. Ltd. with progressive experience from Sales Executive, specializing in agritech and controlled-environment agriculture. I lead a 6-member BD team handling 1,000+ monthly Meta leads, driving B2B, HoReCa, and household sales — backed by a B.Sc. in Agriculture, M.Sc. in Botany (CGPA 8.27), and Hydroponic Farming certification.",
     portraitImage: "assets/profile-photo.jpg",
     portraitAlt: "Portrait of Abhishek Tale",
+    summary:
+      "Business Development Manager at Growloc Pvt. Ltd. (promoted from Sales Executive), specializing in agritech and controlled-environment agriculture. I built our BD function from scratch for a 6-member team managing 1,000+ monthly Meta leads, run Zoho CRM dashboards reconciled to Zoho Books within 2%, and have led turnkey urban farming projects from first call to commissioning. Backed by an M.Sc. in Botany (CGPA 8.27), B.Sc. in Agriculture (CGPA 7.47), and Hydroponic Farming certification.",
     howIWork: [
-      "Listen, assess the site, and design the right hydroponic or CRM setup.",
-      "Quote honestly — budget, scope, margins, and delivery in one clear picture.",
-      "Coordinate teams, pipelines, quality, and live issue resolution on schedule.",
-      "Hand over with training, agronomic support, and reconciled reporting."
+      "Listen, assess the site or funnel, and design a clear system before scaling.",
+      "Protect margins honestly — pricing guardrails, scope, and delivery in one picture.",
+      "Coordinate callers, sales, vendors, and engineering with same-day handovers.",
+      "Close every loop with team training, agronomy support, and reconciled MIS."
     ]
   },
 
@@ -40,228 +42,120 @@ window.PORTFOLIO_DATA = {
     },
     {
       value: "~70%",
-      label: "Qualified Handover Rate",
+      label: "Qualified Handover",
       detail: "Leads qualified and handed to sales same day"
     },
     {
       value: "3–4 hrs",
       label: "First-Response SLA",
-      detail: "Maintained for every new inbound lead"
+      detail: "Enforced across every new inbound lead"
     },
     {
       value: "30%+",
       label: "Urban Farming Margin",
-      detail: "Gross margin floor enforced via pricing approvals"
+      detail: "Gross margin floor enforced via approvals"
     },
     {
       value: "20%+",
       label: "Trading Margin Floor",
-      detail: "Fresh produce priced ≥20% above buying cost"
+      detail: "Fresh produce priced ≥20% above cost"
     },
     {
       value: "≤2%",
       label: "Books Reconciliation",
-      detail: "Monthly MIS reconciled to Zoho Books by the 5th"
+      detail: "Monthly MIS matched to Zoho Books by the 5th"
     }
   ],
 
-  services: [
+  /**
+   * 4-stage interactive pipeline:
+   * Meta lead > Qualify > Demo > Sales handover
+   */
+  pipelineStages: [
     {
-      id: "bd-engine",
-      icon: "users",
-      eyebrow: "Revenue Growth",
-      title: "BD Function & Lead Pipeline Setup",
-      summary:
-        "Build a predictable outbound and inbound engine from scratch — from tele-calling scripts and qualification rules to weekly demos and dealer development.",
-      deliverables: [
-        "Lead qualification frameworks & Hot/Warm/Cold SLAs",
-        "Caller onboarding, call scripts & objection FAQs",
-        "Weekly online demo funnel & handover SOPs",
-        "B2B, HoReCa & dealer/distributor expansion playbooks"
-      ]
-    },
-    {
-      id: "zoho-crm",
-      icon: "layout-dashboard",
-      eyebrow: "CRM & RevOps",
-      title: "Zoho CRM Systems, Dashboards & MIS",
-      summary:
-        "Turn scattered spreadsheets into one trustworthy revenue system. Custom pipeline stages, live team dashboards, and reporting reconciled cleanly with Zoho Books.",
-      deliverables: [
-        "Zoho CRM pipeline customization & rollout training",
-        "Dashboards for calls, follow-ups, SLAs & handovers",
-        "Monthly MIS reporting reconciled to Zoho Books",
-        "Data hygiene & documented junk-lead review loops"
-      ]
-    },
-    {
-      id: "commercial-control",
-      icon: "shield-check",
-      eyebrow: "Commercial Ops",
-      title: "Pricing, Margins & Collections Control",
-      summary:
-        "Grow revenue without leaking profitability. Practical pricing guardrails, monthly KRA scorecards, weekly pipeline reviews, and disciplined payment follow-ups.",
-      deliverables: [
-        "Gross margin approval rules & package pricing",
-        "Monthly KRA/KPI tracking for BD & sales teams",
-        "Weekly overdue-payment & 2-day follow-up rhythm",
-        "Sales coaching, KT sessions & pipeline reviews"
-      ]
-    },
-    {
-      id: "urban-farming",
-      icon: "sprout",
-      eyebrow: "Agritech Execution",
-      title: "Urban Farming & Hydroponics Delivery",
-      summary:
-        "End-to-end commercial and operational execution for CEA projects — bridging initial site visits and standardized packages with engineering and agronomy.",
-      deliverables: [
-        "First site visits & same-day engineering handover notes",
-        "NFT, Dutch Bucket & Coco Slab project coordination",
-        "Standard urban farming packages & vendor alignment",
-        "After-sales agronomy support & project documentation"
-      ]
-    }
-  ],
-
-  workflowStages: [
-    {
-      id: "capture",
+      id: "meta-lead",
       step: "01",
-      title: "Lead Capture",
-      shortLabel: "Capture",
+      shortLabel: "Meta Lead",
+      title: "Meta Lead Intake",
+      sla: "Same-day allocation",
       metric: "~1,000 / mo",
-      metricLabel: "Meta-sourced inbound leads",
-      sla: "Auto-routed to 6 callers",
-      progress: 100,
-      description:
-        "Inbound Meta leads flow directly into Zoho CRM and are allocated across a 6-member BD tele-calling team with full source tracking — eliminating lost leads and manual spreadsheets.",
-      highlights: [
-        "Centralized Meta-to-Zoho CRM intake",
-        "Balanced allocation across 6 BD callers",
-        "Source & campaign feedback looped to marketing"
+      metricLabel: "Inbound Meta-sourced leads",
+      progress: 25,
+      color: "mint",
+      summary:
+        "All inbound Meta campaign leads land in Zoho CRM instead of scattered sheets. I oversee balanced allocation across a 6-member BD tele-calling team so zero leads slip through the cracks.",
+      whatIDo: [
+        "Manage the inbound Meta-to-Zoho CRM queue and source attribution",
+        "Allocate ~1,000 monthly leads fairly across 6 BD callers",
+        "Share lead-quality feedback directly with marketing to sharpen campaigns"
       ],
-      crmPanel: {
-        viewName: "Inbound Queue · Meta Campaigns",
-        status: "Live Process",
-        fields: [
-          { k: "Monthly Volume", v: "~1,000 leads" },
-          { k: "Assigned Team", v: "6 BD callers" },
-          { k: "Entry SLA", v: "Same-day intake" },
-          { k: "Core Channels", v: "B2B · HoReCa · Household" }
-        ]
-      }
+      tools: ["Zoho CRM", "Meta Leads", "Campaign Tracking"]
     },
     {
       id: "qualify",
       step: "02",
-      title: "Qualify & SLA",
       shortLabel: "Qualify",
+      title: "Qualify & SLA Enforcement",
+      sla: "3–4 hr first response",
       metric: "3–4 hrs",
       metricLabel: "First-response target",
-      sla: "Hot / Warm / Cold rules",
-      progress: 82,
-      description:
-        "Every new lead gets a first response within 3–4 hours. Callers follow structured qualification criteria, enforce stage-specific cadences, and document clear reasons before marking any lead junk.",
-      highlights: [
-        "Hot, Warm & Cold response-time enforcement",
-        "Junk-lead audits with documented reasons",
-        "Returned-lead objections turned into scripts & FAQs"
+      progress: 50,
+      color: "aqua",
+      summary:
+        "Every new lead is contacted within 3–4 hours. I designed the qualification criteria from scratch, enforce Hot / Warm / Cold follow-up cadences, and audit junk leads with documented reasons.",
+      whatIDo: [
+        "Enforce 3–4 hr first-response SLA and Hot, Warm & Cold timelines",
+        "Review junk-marked leads with documented reason codes",
+        "Turn returned-lead objections into reusable call scripts and FAQs",
+        "Coach callers daily via KT sessions and live Zoho CRM dashboards"
       ],
-      crmPanel: {
-        viewName: "Caller Activity & SLA Tracker",
-        status: "Enforced Daily",
-        fields: [
-          { k: "First Response", v: "3–4 hours" },
-          { k: "Lead Tiers", v: "Hot · Warm · Cold" },
-          { k: "Junk Control", v: "Reason-coded review" },
-          { k: "Enablement", v: "Live call scripts & FAQs" }
-        ]
-      }
+      tools: ["Qualification SOPs", "Call Scripts", "CRM Dashboard"]
     },
     {
       id: "demo",
       step: "03",
-      title: "Weekly Demo Funnel",
       shortLabel: "Demo",
-      metric: "4 sessions / mo",
-      metricLabel: "~20 farmers per session",
-      sla: "Pre-handover qualification",
-      progress: 64,
-      description:
-        "Qualified prospects enroll in a structured weekly online demonstration before hitting the tech sales team — educating buyers, filtering intent, and warming conversations at scale.",
-      highlights: [
-        "Weekly online demo program (~20 farmers/session)",
-        "Farm automation positioned as a core solution",
-        "Caller onboarding built around demo enrolment"
+      title: "Weekly Demo Program",
+      sla: "4 sessions / month",
+      metric: "~20 farmers",
+      metricLabel: "Per weekly online session",
+      progress: 75,
+      color: "sky",
+      summary:
+        "Before handing prospects to tech sales, qualified leads enroll in a structured weekly online demo. This educates buyers on farm automation and filters serious intent at scale.",
+      whatIDo: [
+        "Run ~4 online demo sessions every month (~20 farmers per session)",
+        "Onboard BD callers on demo enrolment pitches and objection handling",
+        "Position farm automation and CEA as the core product story",
+        "Track enrolment-to-handover conversion inside Zoho CRM"
       ],
-      crmPanel: {
-        viewName: "Demo Enrolment Pipeline",
-        status: "Weekly Rhythm",
-        fields: [
-          { k: "Cadence", v: "4 sessions / month" },
-          { k: "Avg. Attendance", v: "~20 farmers / session" },
-          { k: "Positioning", v: "Farm automation & CEA" },
-          { k: "Tracked Metric", v: "Enrolment → Handover" }
-        ]
-      }
+      tools: ["Online Demos", "Caller Training", "Demo Pipeline"]
     },
     {
       id: "handover",
       step: "04",
-      title: "Same-Day Handover",
-      shortLabel: "Handover",
-      metric: "~70%",
-      metricLabel: "Leads handed to sales",
+      shortLabel: "Sales Handover",
+      title: "Same-Day Sales Handover & Delivery",
       sla: "Logged same day in CRM",
-      progress: 70,
-      description:
-        "High-priority qualified leads are handed over to tech sales and field executives the very same day with complete context in Zoho CRM — including site-visit notes delivered to engineering same day.",
-      highlights: [
-        "~70% qualified handover ratio to sales",
-        "Zero-lag Zoho CRM handover logging",
-        "Same-day site visit notes to engineering lead"
+      metric: "~70%",
+      metricLabel: "Qualified leads handed to sales",
+      progress: 100,
+      color: "cream",
+      summary:
+        "High-intent qualified leads move to tech sales and field executives the very same day — backed by complete Zoho CRM context, pricing guardrails, and engineering site-visit notes.",
+      whatIDo: [
+        "Prioritize and hand over ~70% qualified leads to sales the same day",
+        "Approve pricing floors (≥30% urban farming, ≥20% fresh produce trading)",
+        "Conduct first site visits and send visit notes to engineering same day",
+        "Close the monthly loop: MIS by the 5th reconciled to Zoho Books (≤2%) + 2-day overdue collections follow-up"
       ],
-      crmPanel: {
-        viewName: "BD → Sales Handover Log",
-        status: "Same-Day SLA",
-        fields: [
-          { k: "Handover Rate", v: "~70% of leads" },
-          { k: "Pricing Guardrail", v: "≥30% CEA · ≥20% Trading" },
-          { k: "Site Visit Sync", v: "Same day to engineering" },
-          { k: "Channel Growth", v: "Dealers & distributors" }
-        ]
-      }
-    },
-    {
-      id: "reconcile",
-      step: "05",
-      title: "MIS & Books Sync",
-      shortLabel: "Reconcile",
-      metric: "≤2%",
-      metricLabel: "Zoho Books variance",
-      sla: "Delivered by the 5th",
-      progress: 96,
-      description:
-        "Every month ends with leadership-ready BD, sales, and pipeline MIS reporting delivered by the 5th — reconciled against Zoho Books within a 2% tolerance, alongside weekly overdue collections follow-ups.",
-      highlights: [
-        "Monthly performance deck delivered by the 5th",
-        "Zoho Books reconciliation within 2% tolerance",
-        "Weekly overdue list; 2-day executive follow-up"
-      ],
-      crmPanel: {
-        viewName: "Executive MIS & Books Check",
-        status: "Monthly Close",
-        fields: [
-          { k: "Reporting Date", v: "By the 5th of month" },
-          { k: "Books Variance", v: "≤2% tolerance" },
-          { k: "Collections SLA", v: "Follow-up in 2 work days" },
-          { k: "Systems", v: "Zoho CRM · Zoho Books · Excel" }
-        ]
-      }
+      tools: ["Zoho Books", "Zoho Inventory", "MIS (Excel)", "Pricing Control"]
     }
   ],
 
+  /**
+   * Projects structured explicitly as Problem / My role / Actions / Result.
+   */
   projects: [
     {
       id: "nft-dutch-net-houses",
@@ -269,21 +163,24 @@ window.PORTFOLIO_DATA = {
       category: "urban-farming",
       categoryLabel: "Urban Farming",
       tag: "Turnkey Execution",
-      timeline: "3 Months · Lead to Execution",
+      timeline: "3 Months · Lead to Harvest-Ready",
       clientContext: "Aruna Kapoor · Two 10×10 Net Houses",
       image: "assets/project-nft-dutch.jpg",
       imageAlt: "Clean NFT hydroponic channels and Dutch bucket net house with automated irrigation",
       summary:
-        "Designed and executed two 10×10 net houses running NFT and Dutch bucket systems in parallel, growing multiple crops simultaneously with fully automated irrigation — delivered in 3 months.",
-      outcome:
-        "Two independently running systems on-site, enabling simultaneous multi-crop production from day one.",
-      scope: [
-        "End-to-end project lead from site assessment to execution",
-        "Dual-system design (NFT + Dutch bucket) and automation setup",
-        "Vendor sourcing, electrical coordination, and installation oversight",
-        "Multi-crop scheduling, after-sales agronomy support, and documentation"
+        "Two 10×10 net houses running NFT and Dutch bucket systems in parallel with automated irrigation — delivered from lead conversion to commissioning in 3 months.",
+      problem:
+        "The client needed to cultivate multiple crops simultaneously within two compact 10×10 net-house footprints without relying on heavy manual watering or fragmented vendors.",
+      role:
+        "End-to-end project lead — owning lead conversion, site assessment, dual-system design, vendor & electrical coordination, and final handover.",
+      actions: [
+        "Designed parallel NFT (leafy greens) and Dutch bucket (vine crops) layouts tailored to the site.",
+        "Coordinated automated irrigation integration, vendors, and electrical execution on schedule.",
+        "Built multi-crop scheduling, project documentation, and after-sales agronomy onboarding."
       ],
-      tools: ["NFT System", "Dutch Buckets", "Automated Irrigation", "Multi-Crop Scheduling", "Agronomy Support"],
+      result:
+        "Delivered both independently running systems in 3 months — enabling simultaneous multi-crop production from day one.",
+      tools: ["NFT System", "Dutch Buckets", "Automated Irrigation", "Vendor Coordination", "Agronomy Support"],
       isIllustrativeVisual: true
     },
     {
@@ -292,20 +189,23 @@ window.PORTFOLIO_DATA = {
       category: "urban-farming",
       categoryLabel: "Urban Farming",
       tag: "CEA Installation",
-      timeline: "3 Months · Lead to Execution",
+      timeline: "3 Months · Lead to Commissioning",
       clientContext: "Ravi Nigam · Two Net Houses",
       image: "assets/project-coco-slab.jpg",
       imageAlt: "Modern coco slab hydroponic net house equipped with warm full-spectrum LED grow lights",
       summary:
-        "Set up two net houses — a multi-planter coco slab system and a grow-light-assisted Dutch bucket coco slab system — with automated irrigation and year-round agronomic support.",
-      outcome:
-        "Delivered in 3 months with year-round agronomic support sustaining multi-crop output across both systems.",
-      scope: [
-        "End-to-end lead conversion to site commissioning",
-        "Multi-planter coco slab and grow-light Dutch bucket design",
-        "Automated irrigation, vendor, and electrical coordination",
-        "Comprehensive handover documentation & year-round agronomy care"
+        "Two net houses combining a multi-planter coco slab system and a grow-light-assisted Dutch bucket coco slab system — delivered in 3 months with year-round agronomy support.",
+      problem:
+        "The client required reliable, multi-crop controlled-environment output across changing light conditions, plus structured ongoing agronomy guidance after installation.",
+      role:
+        "End-to-end project lead — from technical scoping and grow-light integration through installation supervision and post-handover agronomy support.",
+      actions: [
+        "Configured a multi-planter coco slab net house alongside a grow-light-assisted Dutch bucket system.",
+        "Managed automated irrigation, vendor timelines, and electrical installation coordination.",
+        "Delivered full handover documentation and a structured year-round agronomy support plan."
       ],
+      result:
+        "Completed in 3 months with both systems operational and year-round agronomic support sustaining multi-crop output.",
       tools: ["Coco Slab Systems", "Dutch Bucket", "Grow Lights", "Automated Irrigation", "CEA Agronomy"],
       isIllustrativeVisual: true
     },
@@ -320,23 +220,26 @@ window.PORTFOLIO_DATA = {
       image: null,
       visualType: "crm-dashboard",
       summary:
-        "Built the Business Development function from scratch and designed a custom Zoho CRM dashboard governing ~1,000 monthly Meta leads, response SLAs, demos, handovers, and Books reconciliation.",
-      outcome: "~70% qualified handover rate, 3–4 hr first response, and monthly MIS reconciled to Zoho Books within ≤2%.",
-      scope: [
-        "Onboarded and lead a 6-member BD tele-calling team",
-        "Customized Zoho CRM pipeline, stages & live team dashboard",
-        "Built weekly online demo funnel (~4 sessions/mo, ~20 farmers/session)",
-        "Converted returned-lead objections into reusable call scripts & FAQs",
-        "Enforced pricing floors (≥20% trading, ≥30% urban farming) & collections cadence"
+        "Built the Business Development function from scratch and customized a Zoho CRM dashboard governing ~1,000 monthly Meta leads, SLAs, demos, handovers, and Books reconciliation.",
+      problem:
+        "High inbound Meta lead volume (~1,000/month) lacked a unified qualification process, response-time visibility, objection feedback loop, or clean reconciliation to finance records.",
+      role:
+        "Business Development Manager — owning BD team architecture, Zoho CRM customization, caller training, pricing approvals, and monthly MIS reporting.",
+      actions: [
+        "Onboarded and led a 6-member BD tele-calling team with 3–4 hr first-response and Hot/Warm/Cold SLAs.",
+        "Built a Zoho CRM dashboard tracking caller activity, follow-ups, response times, demos (~4/mo), and same-day handovers.",
+        "Converted returned-lead objections into scripts/FAQs and enforced monthly MIS reconciliation to Zoho Books."
       ],
-      tools: ["Zoho CRM", "Zoho Books", "CRM Dashboards", "MIS (Excel)", "KRA/KPI Design", "Team Training"],
+      result:
+        "Reached ~70% qualified handover rate, consistent 3–4 hr response SLA, ≥20% trading / ≥30% CEA margin floors, and ≤2% Zoho Books reconciliation variance by the 5th.",
+      tools: ["Zoho CRM", "Zoho Books", "Zoho Inventory", "CRM Dashboards", "MIS (Excel)", "KRA/KPI Design"],
       isIllustrativeVisual: false
     }
   ],
 
   /**
-   * Add your upcoming side projects here as objects matching the project schema above!
-   * Setting `category: "side-projects"` places them automatically under the Side Projects filter & showcase.
+   * Add future side projects here with `category: "side-projects"` —
+   * they will automatically appear in the Projects grid and filter!
    */
   sideProjects: [],
 
@@ -348,42 +251,40 @@ window.PORTFOLIO_DATA = {
       role: "Business Development Manager",
       period: "Aug 2026 – Present",
       badge: "Current Role",
+      defaultOpen: true,
       intro:
-        "Report to the Co-founder and Director; lead the Business Development team and sales executives covering fresh produce trading and urban farming solutions.",
+        "Report to the Co-founder and Director; lead the BD team and sales executives covering fresh produce trading and urban farming solutions.",
       pillars: [
         {
           id: "bd-leads",
           label: "BD & Lead Management",
           bullets: [
             "Lead a 6-member BD tele-calling team managing ~1,000 Meta-sourced leads per month; qualify and allocate leads, handing over about 70% to sales.",
-            "Built the BD function from scratch — designing qualification and BD-to-sales handover processes and onboarding callers on qualification, demo enrolment, and CRM usage.",
-            "Run a weekly online demo program (~4 sessions/month, ~20 farmers/session), converting qualified leads into demo enrolments before handover.",
+            "Built the BD function from scratch — designing qualification and handover processes and onboarding callers on qualification, demo enrolment, and CRM usage.",
+            "Run a weekly online demo program (~4 sessions/month, ~20 farmers/session), converting qualified leads before sales handover.",
             "Maintain first response within 3–4 hours; enforce Hot, Warm, and Cold timelines and review junk leads with documented reasons.",
-            "Prioritize qualified leads for tech sales, log every handover in Zoho CRM the same day, and turn returned-lead objections into call scripts and FAQs.",
-            "Identify and meet potential dealers and distributors and coordinate with sales to award dealerships."
+            "Log every handover in Zoho CRM same day, turn returned-lead objections into call scripts/FAQs, and coordinate dealer & distributor onboarding."
           ]
         },
         {
           id: "sales-commercial",
           label: "Sales & Commercial Control",
           bullets: [
-            "Coach sales executives selling fresh produce and custom urban farming solutions; assign areas and buyer lists and run weekly pipeline reviews.",
-            "Accountable for team sales targets in trading and urban farming under a six-month ramp plan with monthly KRAs across BD, urban farming, trading, and reporting.",
+            "Coach sales executives selling fresh produce and custom urban farming solutions; assign areas/buyer lists and run weekly pipeline reviews.",
+            "Accountable for team sales targets under a six-month ramp plan with monthly KRAs across BD, urban farming, trading, and reporting.",
             "Approve pricing to protect profitability: trading prices ≥20% above buying cost and urban farming gross margin ≥30%.",
-            "Conduct first urban farming site visits, hand over visit notes to the engineering lead same day, and develop 2–3 standard packages for leadership approval.",
-            "Drive collections via the weekly overdue-payments list, ensuring executive follow-up within 2 working days.",
-            "Continue to own the fresh produce trading business and its commercial decisions."
+            "Conduct first urban farming site visits, share notes with engineering same day, and develop 2–3 standard urban farming packages.",
+            "Drive collections via the weekly overdue-payments list, ensuring executive follow-up within 2 working days."
           ]
         },
         {
           id: "crm-reporting",
           label: "CRM, Reporting & Leadership",
           bullets: [
-            "Manage the lead pipeline in Zoho CRM; customize and roll out CRM changes and train the team.",
+            "Manage the lead pipeline in Zoho CRM; customize and roll out CRM changes and train the team on them.",
             "Developed a Zoho CRM dashboard tracking caller activity, follow-ups, response time, qualified leads, demo enrolments, and handovers.",
-            "Deliver monthly performance reports by the 5th covering BD, sales, and pipeline metrics, reconciled to Zoho Books within a 2% tolerance.",
-            "Coordinate across sales, marketing, and management — sharing lead-quality feedback, campaign inputs, and new business opportunities.",
-            "Coach the team through KT sessions and performance reviews; position farm automation as a core product in pitches."
+            "Deliver monthly performance reports by the 5th covering BD, sales, and pipeline metrics, reconciled to Zoho Books within 2%.",
+            "Coordinate across sales, marketing, and management — sharing lead-quality feedback, campaign inputs, and new opportunities."
           ]
         }
       ]
@@ -395,6 +296,7 @@ window.PORTFOLIO_DATA = {
       role: "Sales Executive — Fresh Produce & Vegetable Trading (B2B & HoReCa)",
       period: "Sept 2025 – Aug 2026",
       badge: "Promoted from",
+      defaultOpen: false,
       intro:
         "Owned the vegetable trading vertical while selling hydroponic solutions and leading turnkey urban farming projects.",
       bullets: [
@@ -411,6 +313,7 @@ window.PORTFOLIO_DATA = {
       role: "Sales & Advisory Intern",
       period: "Jul 2025 – Sept 2025",
       badge: "Foundation",
+      defaultOpen: false,
       intro: "Early hands-on exposure to agricultural outreach and CRM-driven follow-up.",
       bullets: [
         "Handled tele-calling sales outreach to agricultural customers.",
@@ -440,6 +343,68 @@ window.PORTFOLIO_DATA = {
       title: "Agro Industrial Attachment — Seed Processing",
       summary:
         "Studied seed processing operations and supply chain workflows; authored a project report capturing operational and cost-structure insights."
+    }
+  ],
+
+  /**
+   * Reframed from consulting "services" to recruiter-facing capabilities.
+   */
+  capabilities: [
+    {
+      id: "bd-engine",
+      icon: "users",
+      eyebrow: "Revenue & BD",
+      title: "BD Team Building & Lead Pipelines",
+      summary:
+        "Experienced building inbound and outbound BD engines from scratch — team onboarding, SLAs, scripts, weekly demos, and channel growth.",
+      deliverables: [
+        "Lead qualification rules & Hot/Warm/Cold SLAs",
+        "Caller coaching, call scripts & objection FAQs",
+        "Weekly online demo funnel & handover SOPs",
+        "B2B, HoReCa & dealer/distributor expansion"
+      ]
+    },
+    {
+      id: "zoho-crm",
+      icon: "layout-dashboard",
+      eyebrow: "CRM & RevOps",
+      title: "Zoho CRM, Dashboards & MIS",
+      summary:
+        "Hands-on running Zoho CRM, Zoho Books, and Zoho Inventory daily — keeping pipelines clean, dashboards visible, and finance reconciled.",
+      deliverables: [
+        "Zoho CRM customization, rollouts & training",
+        "Live dashboards for activity, SLAs & handovers",
+        "Monthly MIS reconciled to Zoho Books (≤2%)",
+        "Junk-lead audits & data hygiene discipline"
+      ]
+    },
+    {
+      id: "commercial-control",
+      icon: "shield-check",
+      eyebrow: "Commercial Ops",
+      title: "Pricing, Margins & Collections",
+      summary:
+        "Comfortable owning P&L-sensitive decisions — enforcing margin floors, running weekly pipeline reviews, and driving timely collections.",
+      deliverables: [
+        "Margin guardrails (≥20% trading, ≥30% CEA)",
+        "Monthly KRA/KPI tracking across BD & sales",
+        "Weekly overdue list & 2-day follow-up rhythm",
+        "Cross-functional sync with marketing & finance"
+      ]
+    },
+    {
+      id: "urban-farming",
+      icon: "sprout",
+      eyebrow: "Agritech Delivery",
+      title: "Urban Farming & Hydroponics Execution",
+      summary:
+        "Rare blend of commercial sales leadership and agronomy training (M.Sc. Botany, B.Sc. Agriculture, CEA certified) for turnkey delivery.",
+      deliverables: [
+        "First site visits & same-day engineering notes",
+        "NFT, Dutch Bucket & Coco Slab delivery",
+        "Vendor, electrical & timeline coordination",
+        "After-sales agronomy support & documentation"
+      ]
     }
   ],
 
