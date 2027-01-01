@@ -838,3 +838,202 @@
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
+
+/* ==========================================================================
+   Scroll-Driven Sliding Engine:
+   1. Pinned horizontal project gallery (vertical scroll slides cards sideways)
+   2. Bidirectional kinetic typography strips
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function esc(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  /* 1. Render Horizontal Scroll Cards */
+  const hscrollSection = document.getElementById("featured-projects");
+  const hscrollTrack = document.getElementById("hscrollTrack");
+  const hscrollFill = document.getElementById("hscrollProgressFill");
+  const hscrollCounter = document.getElementById("hscrollCounter");
+
+  const gallerySlides = [
+    ...data.projects.map((p, i) => ({
+      kind: "project",
+      id: p.id,
+      num: `0${i + 1}`,
+      label: `${p.categoryLabel} · ${p.timeline}`,
+      title: p.title,
+      desc: p.summary,
+      image: p.image,
+      alt: p.imageAlt || p.title,
+      isCrm: !p.image
+    })),
+    {
+      kind: "link",
+      href: "#experience",
+      num: "04",
+      label: "Career & Field Track",
+      title: "From Field Exhibitions to BDM Leadership",
+      desc: "Kisan Exhibition direct sales, RAWE multi-site leadership, B2B/HoReCa trading ownership, and leading a 6-member BD team.",
+      image: "assets/hero-cea.jpg",
+      alt: "Hydroponic glasshouse urban farm"
+    }
+  ];
+
+  if (hscrollTrack) {
+    hscrollTrack.innerHTML = gallerySlides
+      .map((s) => {
+        const bg = s.isCrm
+          ? `<div class="hscroll-card-crm">
+               <div class="hscroll-crm-grid">
+                 <div class="hscroll-crm-stat"><strong>1,000+</strong><span>Monthly Leads</span></div>
+                 <div class="hscroll-crm-stat"><strong>~70%</strong><span>Handover Rate</span></div>
+                 <div class="hscroll-crm-stat"><strong>3–4 hrs</strong><span>Response SLA</span></div>
+                 <div class="hscroll-crm-stat"><strong>≤2%</strong><span>Books Variance</span></div>
+               </div>
+             </div>`
+          : `<div class="hscroll-card-media">
+               <img src="${esc(s.image)}" alt="${esc(s.alt)}" loading="lazy" decoding="async" />
+             </div>`;
+
+        const cta = s.kind === "project" ? "View Case Study →" : "Explore Experience →";
+        const attr = s.kind === "project" ? `data-project-id="${esc(s.id)}"` : `data-href="${esc(s.href)}"`;
+
+        return `
+          <article class="hscroll-card" ${attr} tabindex="0" role="button" aria-label="${esc(s.title)}">
+            ${bg}
+            <div class="hscroll-card-scrim" aria-hidden="true"></div>
+            <div class="hscroll-card-content">
+              <span class="hscroll-card-num">${esc(s.num)} · ${esc(s.label)}</span>
+              <h2 class="hscroll-card-title">${esc(s.title)}</h2>
+              <p class="hscroll-card-desc">${esc(s.desc)}</p>
+              <span class="hscroll-card-cta">${cta}</span>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    // Reuse existing modal or smooth anchor jump
+    hscrollTrack.querySelectorAll(".hscroll-card").forEach((card) => {
+      const activate = () => {
+        if (card.dataset.projectId) {
+          // Dispatch click to open modal via existing project data
+          const proj = data.projects.find((p) => p.id === card.dataset.projectId);
+          const modalBackdrop = document.getElementById("projectModal");
+          const modalBody = document.getElementById("modalBody");
+          if (proj && modalBackdrop && modalBody) {
+            const heroHtml = proj.image
+              ? `<img class="modal-hero-img" src="${esc(proj.image)}" alt="${esc(proj.imageAlt || proj.title)}" />`
+              : `<div class="modal-hero-banner">
+                   <span class="ed-label" style="color: rgba(250,249,246,0.68);">${esc(proj.categoryLabel)}</span>
+                   <h3 id="modalTitle" style="margin-top:0.5rem;">${esc(proj.title)}</h3>
+                   <p style="color: rgba(250,249,246,0.72); margin-top:0.4rem;">${esc(proj.clientContext)} · ${esc(proj.timeline)}</p>
+                 </div>`;
+            modalBody.innerHTML = `
+              ${heroHtml}
+              <div class="modal-content">
+                ${
+                  proj.image
+                    ? `<span class="ed-label">${esc(proj.categoryLabel)} · ${esc(proj.timeline)}</span>
+                       <h3 id="modalTitle" style="margin-top:0.45rem;">${esc(proj.title)}</h3>`
+                    : ""
+                }
+                <div class="star-grid">
+                  <div class="star-box"><span class="star-label">Problem</span><p>${esc(proj.problem)}</p></div>
+                  <div class="star-box"><span class="star-label">My Role</span><p>${esc(proj.role)}</p></div>
+                  <div class="star-box star-box-actions"><span class="star-label">Actions Taken</span><ul class="modal-list">${proj.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
+                  <div class="star-box star-box-result"><span class="star-label">Result</span><p><strong>${esc(proj.result)}</strong></p></div>
+                </div>
+                <div class="modal-actions">
+                  <a class="btn-editorial" href="#contact" id="modalContactBtn2">Ask About This Project →</a>
+                  <button class="btn-editorial-ghost" type="button" id="modalDoneBtn2">Close</button>
+                </div>
+              </div>`;
+            modalBackdrop.hidden = false;
+            document.body.style.overflow = "hidden";
+            const close = () => {
+              modalBackdrop.hidden = true;
+              document.body.style.overflow = "";
+            };
+            document.getElementById("modalDoneBtn2")?.addEventListener("click", close);
+            document.getElementById("modalContactBtn2")?.addEventListener("click", close);
+          }
+        } else if (card.dataset.href) {
+          document.querySelector(card.dataset.href)?.scrollIntoView({ behavior: "smooth" });
+        }
+      };
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+  }
+
+  /* 2. Scroll-Driven Horizontal Translation + Bidirectional Kinetic Rows */
+  const kineticLeft = document.getElementById("kineticRowLeft");
+  const kineticRight = document.getElementById("kineticRowRight");
+  let slideTicking = false;
+
+  function updateScrollSliding() {
+    if (prefersReduced) {
+      slideTicking = false;
+      return;
+    }
+
+    // Horizontal pinned gallery on desktop
+    if (hscrollSection && hscrollTrack && window.innerWidth > 768) {
+      const rect = hscrollSection.getBoundingClientRect();
+      const totalScroll = Math.max(1, hscrollSection.offsetHeight - window.innerHeight);
+      const rawProgress = -rect.top / totalScroll;
+      const p = Math.max(0, Math.min(1, rawProgress));
+      const maxX = Math.max(0, hscrollTrack.scrollWidth - hscrollTrack.parentElement.clientWidth + 48);
+      hscrollTrack.style.transform = `translate3d(${(-p * maxX).toFixed(1)}px, 0, 0)`;
+
+      if (hscrollFill) {
+        hscrollFill.style.transform = `scaleX(${Math.max(0.06, p).toFixed(3)})`;
+      }
+      if (hscrollCounter) {
+        const idx = Math.min(gallerySlides.length, Math.max(1, Math.round(p * (gallerySlides.length - 1)) + 1));
+        hscrollCounter.textContent = `${String(idx).padStart(2, "0")} / ${String(gallerySlides.length).padStart(2, "0")}`;
+      }
+    }
+
+    // Bidirectional kinetic typography rows
+    if (kineticLeft && kineticRight) {
+      const rect = kineticLeft.parentElement.getBoundingClientRect();
+      const shift = (window.innerHeight * 0.5 - rect.top) * 0.18;
+      kineticLeft.style.transform = `translate3d(${(-shift - 80).toFixed(1)}px, 0, 0)`;
+      kineticRight.style.transform = `translate3d(${(shift - 220).toFixed(1)}px, 0, 0)`;
+    }
+
+    slideTicking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!slideTicking) {
+        slideTicking = true;
+        requestAnimationFrame(updateScrollSliding);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", updateScrollSliding, { passive: true });
+  updateScrollSliding();
+})();
