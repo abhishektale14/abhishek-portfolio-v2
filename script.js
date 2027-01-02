@@ -623,24 +623,42 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
+  /* Reliable Scroll-Spy for Sticky Top Tabs & Chapter Rail */
   const railLinks = Array.from(document.querySelectorAll("#chapterRail a"));
   const navLinks = Array.from(document.querySelectorAll(".exec-nav a"));
   const secEls = railLinks.map((a) => document.getElementById(a.dataset.sec)).filter(Boolean);
 
-  if ("IntersectionObserver" in window) {
-    const sObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          railLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === id));
-          navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
-        });
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-    secEls.forEach((sec) => sObs.observe(sec));
+  function updateActiveSection() {
+    if (!secEls.length) return;
+    const headerOffset = (header ? header.offsetHeight : 76) + 90;
+    const scrollPos = window.scrollY + headerOffset;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    let currentId = secEls[0].id;
+    if (atBottom) {
+      currentId = secEls[secEls.length - 1].id;
+    } else {
+      for (const sec of secEls) {
+        if (scrollPos >= sec.offsetTop) {
+          currentId = sec.id;
+        }
+      }
+    }
+
+    railLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === currentId));
+    navLinks.forEach((a) => {
+      const isActive = a.getAttribute("href") === `#${currentId}`;
+      a.classList.toggle("is-active", isActive);
+      if (isActive && window.innerWidth <= 960) {
+        a.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
   }
+
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection, { passive: true });
+  updateActiveSection();
 
   const yearEl = document.getElementById("yearEl");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
