@@ -338,17 +338,18 @@ h1, h2, h3, h4, p, figure {
 .exec-nav {
   display: flex;
   align-items: center;
-  gap: 1.65rem;
+  gap: 1.5rem;
 }
 
 .exec-nav a {
   position: relative;
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(245, 243, 236, 0.76);
-  padding: 0.25rem 0;
+  color: rgba(245, 243, 236, 0.7);
+  padding: 0.45rem 0;
+  white-space: nowrap;
   transition: color 0.2s var(--ease);
 }
 
@@ -358,16 +359,17 @@ h1, h2, h3, h4, p, figure {
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 1px;
+  height: 2px;
   background: var(--olive);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s var(--ease);
+  transition: transform 0.25s var(--ease);
 }
 
 .exec-nav a:hover,
 .exec-nav a.is-active {
   color: var(--ivory);
+  font-weight: 600;
 }
 
 .exec-nav a:hover::after,
@@ -1980,14 +1982,48 @@ h1, h2, h3, h4, p, figure {
 }
 
 @media (max-width: 960px) {
-  .exec-nav,
-  .btn-nav-cta,
+  :root {
+    --header-h: 108px;
+  }
+
+  .exec-header {
+    height: auto;
+    min-height: var(--header-h);
+  }
+
+  .exec-header-inner {
+    flex-wrap: wrap;
+    padding: 0.7rem 0 0;
+    gap: 0.5rem 1rem;
+  }
+
+  .exec-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1.15rem;
+    padding: 0.45rem 0 0.65rem;
+    border-top: 1px solid rgba(245, 243, 236, 0.1);
+  }
+
+  .exec-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .btn-nav-cta {
+    display: inline-flex;
+    padding: 0.48rem 0.9rem;
+    font-size: 0.64rem;
+  }
+
   .chapter-rail {
     display: none;
   }
 
   .menu-toggle {
-    display: block;
+    display: none;
   }
 
   .hero-layout,
