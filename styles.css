@@ -6,24 +6,35 @@
    ========================================================================== */
 
 :root {
-  --forest: #173d32;
-  --forest-deep: #112e25;
-  --charcoal: #171c19;
-  --charcoal-soft: #202723;
-  --ivory: #f5f3ec;
-  --ivory-dark: #eae6da;
-  --olive: #a6b39a;
-  --olive-dark: #5f6f54;
+  /* Agriculture Palette: Black Soil · Blue Water · Green Farm · Yellow Harvest */
+  --soil: #1a1714;
+  --soil-soft: #24201c;
+  --water: #1e5b7a;
+  --water-bright: #4da3cc;
+  --farm: #1b4d36;
+  --farm-deep: #123626;
+  --harvest: #d8a62b;
+  --harvest-bright: #f0c44d;
+
+  /* Mapped to existing design tokens for consistent harmony */
+  --forest: var(--farm);
+  --forest-deep: var(--farm-deep);
+  --charcoal: var(--soil);
+  --charcoal-soft: var(--soil-soft);
+  --ivory: #f7f5ee;
+  --ivory-dark: #ece8dc;
+  --olive: var(--harvest);
+  --olive-dark: var(--water);
   --white: #ffffff;
 
-  --ink: #171c19;
-  --ink-secondary: #3f4843;
-  --ink-muted: #667069;
+  --ink: #1a1714;
+  --ink-secondary: #433e38;
+  --ink-muted: #6d665d;
 
-  --line: rgba(23, 28, 25, 0.14);
-  --line-strong: rgba(23, 28, 25, 0.32);
-  --line-light: rgba(245, 243, 236, 0.16);
-  --line-light-strong: rgba(245, 243, 236, 0.38);
+  --line: rgba(26, 23, 20, 0.14);
+  --line-strong: rgba(26, 23, 20, 0.32);
+  --line-light: rgba(247, 245, 238, 0.16);
+  --line-light-strong: rgba(247, 245, 238, 0.38);
 
   --font-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -109,14 +120,14 @@ h1, h2, h3, h4, p, figure {
   margin-inline: auto;
 }
 
-/* Scroll Progress Hairline */
+/* Scroll Progress Hairline — Soil -> Water -> Farm -> Harvest */
 .top-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: var(--olive);
+  height: 3px;
+  background: linear-gradient(90deg, var(--soil) 0%, var(--water-bright) 34%, #2e8a5e 68%, var(--harvest-bright) 100%);
   transform: scaleX(0);
   transform-origin: left;
   z-index: 200;
@@ -512,8 +523,9 @@ h1, h2, h3, h4, p, figure {
    ========================================================================== */
 .hero-band {
   background:
-    radial-gradient(circle at 82% 20%, rgba(166, 179, 154, 0.14), transparent 46%),
-    linear-gradient(155deg, var(--forest) 0%, #133128 60%, var(--charcoal) 100%);
+    radial-gradient(circle at 82% 20%, rgba(77, 163, 204, 0.2), transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(216, 166, 43, 0.16), transparent 42%),
+    linear-gradient(155deg, var(--farm) 0%, #143928 58%, var(--soil) 100%);
   color: var(--ivory);
   min-height: 100svh;
   display: flex;
@@ -580,7 +592,7 @@ h1, h2, h3, h4, p, figure {
 
 .hero-heading em {
   font-style: normal;
-  color: var(--olive);
+  color: var(--harvest-bright);
 }
 
 .hero-support {
@@ -849,7 +861,7 @@ h1, h2, h3, h4, p, figure {
 .kpi-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--water);
   border-left: 1px solid var(--line);
 }
 
@@ -860,6 +872,10 @@ h1, h2, h3, h4, p, figure {
   background: var(--white);
   transition: background-color 0.25s var(--ease);
 }
+
+.kpi-cell:nth-child(3n+1) .kpi-num { color: var(--farm); }
+.kpi-cell:nth-child(3n+2) .kpi-num { color: var(--water); }
+.kpi-cell:nth-child(3n) .kpi-num { color: #9c7211; }
 
 .kpi-cell:hover {
   background: var(--ivory);
@@ -974,7 +990,7 @@ h1, h2, h3, h4, p, figure {
 
 .rhythm-bar-fill {
   height: 100%;
-  background: var(--olive);
+  background: linear-gradient(90deg, var(--water-bright), #48a878, var(--harvest-bright));
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 0.9s var(--ease);
@@ -1236,8 +1252,8 @@ h1, h2, h3, h4, p, figure {
 }
 
 .funnel-btn.is-active {
-  background: var(--forest);
-  border-color: var(--olive);
+  background: var(--water);
+  border-color: var(--harvest-bright);
   color: var(--ivory);
 }
 
@@ -1275,7 +1291,7 @@ h1, h2, h3, h4, p, figure {
 
 .funnel-rail-fill {
   height: 100%;
-  background: var(--olive);
+  background: linear-gradient(90deg, var(--water-bright), #3c9b6e, var(--harvest-bright));
   transform-origin: left;
   transition: transform 0.45s var(--ease);
 }
