@@ -33,8 +33,8 @@
       <a class="brand-wordmark" href="#top">ABHISHEK TALE</a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#featured-projects">Projects</a>
         <a href="#about">About</a>
+        <a href="#featured-projects">Projects</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#experience">Experience</a>
         <a href="#capabilities">Capabilities</a>
@@ -82,8 +82,8 @@
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <nav aria-label="Mobile navigation">
       <a href="#top">Home</a>
-      <a href="#featured-projects">Projects</a>
       <a href="#about">About</a>
+      <a href="#featured-projects">Projects</a>
       <a href="#pipeline">Pipeline</a>
       <a href="#experience">Experience</a>
       <a href="#capabilities">Capabilities</a>
@@ -99,8 +99,8 @@
   <!-- Slim Right-Edge Side Section Indicator -->
   <nav class="side-indicator" id="sideIndicator" aria-label="Section indicator">
     <a class="side-tick is-active" href="#top" data-section="top" aria-label="Home"><span></span></a>
-    <a class="side-tick" href="#featured-projects" data-section="featured-projects" aria-label="Projects"><span></span></a>
     <a class="side-tick" href="#about" data-section="about" aria-label="About"><span></span></a>
+    <a class="side-tick" href="#featured-projects" data-section="featured-projects" aria-label="Projects"><span></span></a>
     <a class="side-tick" href="#pipeline" data-section="pipeline" aria-label="Pipeline"><span></span></a>
     <a class="side-tick" href="#experience" data-section="experience" aria-label="Experience"><span></span></a>
     <a class="side-tick" href="#capabilities" data-section="capabilities" aria-label="Capabilities"><span></span></a>
@@ -153,10 +153,57 @@
       </div>
 
       <!-- Animated Scroll Cue -->
-      <a class="scroll-cue" href="#featured-projects" aria-label="Scroll to featured projects">
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About">
         <span>Scroll</span>
         <i class="scroll-cue-line" aria-hidden="true"></i>
       </a>
+    </section>
+
+    <!-- 01 — About & Current Role (Before Projects) -->
+    <section class="ed-section ed-section-alt ed-slide-sheet" id="about">
+      <div class="container">
+        <div class="ed-section-head ed-reveal slide-from-left">
+          <span class="ed-label ed-stagger" style="--stagger:0ms">01 — About</span>
+          <h2 class="ed-section-title ed-stagger" style="--stagger:90ms">Commercial sales leadership grounded in plant science.</h2>
+        </div>
+
+        <div class="ed-about-grid">
+          <div class="ed-reveal slide-from-left">
+            <p class="ed-label">Current Role · Aug 2026 – Present</p>
+            <h3 class="ed-role-line">Business Development Manager, Growloc Pvt. Ltd.</h3>
+            <p class="ed-about-copy" id="aboutSummary"></p>
+
+            <div class="ed-hairline-list">
+              <div class="ed-meta-block">
+                <span class="ed-label">Education &amp; Certification</span>
+                <div class="ed-edu-grid" id="educationList"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ed-reveal slide-from-right">
+            <figure class="ed-media-card">
+              <div class="ed-media-wrap">
+                <img
+                  src="assets/hero-cea.jpg"
+                  alt="Controlled-environment hydroponic glasshouse urban farm"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>How I work — from first conversation to harvest-ready systems.</figcaption>
+            </figure>
+            <ol class="ed-how-steps" id="howIWorkList"></ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip (Minimal Hairline Grid) -->
+    <section class="ed-metrics-band" id="impact" aria-label="Measured business outcomes">
+      <div class="container">
+        <div class="ed-metrics-grid" id="metricsGrid"></div>
+      </div>
     </section>
 
     <!-- Scroll-Driven Horizontal Sliding Project Showcase (Pinned) -->
@@ -215,53 +262,6 @@
           </p>
         </div>
         <div class="editorial-two-col" id="fieldHighlightsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 01 — About & Current Role -->
-    <section class="ed-section ed-section-alt ed-slide-sheet" id="about">
-      <div class="container">
-        <div class="ed-section-head ed-reveal slide-from-left">
-          <span class="ed-label ed-stagger" style="--stagger:0ms">01 — About</span>
-          <h2 class="ed-section-title ed-stagger" style="--stagger:90ms">Commercial sales leadership grounded in plant science.</h2>
-        </div>
-
-        <div class="ed-about-grid">
-          <div class="ed-reveal slide-from-left">
-            <p class="ed-label">Current Role · Aug 2026 – Present</p>
-            <h3 class="ed-role-line">Business Development Manager, Growloc Pvt. Ltd.</h3>
-            <p class="ed-about-copy" id="aboutSummary"></p>
-
-            <div class="ed-hairline-list">
-              <div class="ed-meta-block">
-                <span class="ed-label">Education &amp; Certification</span>
-                <div class="ed-edu-grid" id="educationList"></div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="ed-reveal slide-from-right">
-            <figure class="ed-media-card">
-              <div class="ed-media-wrap">
-                <img
-                  src="assets/hero-cea.jpg"
-                  alt="Controlled-environment hydroponic glasshouse urban farm"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>How I work — from first conversation to harvest-ready systems.</figcaption>
-            </figure>
-            <ol class="ed-how-steps" id="howIWorkList"></ol>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Impact Metrics Strip (Minimal Hairline Grid) -->
-    <section class="ed-metrics-band" id="impact" aria-label="Measured business outcomes">
-      <div class="container">
-        <div class="ed-metrics-grid" id="metricsGrid"></div>
       </div>
     </section>
 
@@ -444,8 +444,8 @@
     <div class="container ed-footer-inner">
       <span>© <span id="currentYear">2027</span> Abhishek Tale</span>
       <nav aria-label="Footer navigation">
-        <a href="#featured-projects">Projects</a>
         <a href="#about">About</a>
+        <a href="#featured-projects">Projects</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
